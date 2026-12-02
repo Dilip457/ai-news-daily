@@ -394,6 +394,12 @@
       "message_id": 119,
       "status": "ok",
       "delivered_at": "2026-12-01T00:39:53Z"
+    },
+    {
+      "date": "2026-12-02",
+      "message_id": 120,
+      "status": "ok",
+      "delivered_at": "2026-12-02T00:40:28Z"
     }
   ]
 }
