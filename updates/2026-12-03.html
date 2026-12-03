@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-23tjFHEnlXtpz9ysPEVP6j+pdH61Fr8aChGZeUKTC9g=' 'sha256-0RWbezySHZqSCOad8Z3uysucrZTDGS18mg6lzhKCC80=' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI News Daily — 2026-12-03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ── DARK THEME (default) ── */
+:root{
+  --bg:#070710;--bg2:#0c0c18;
+  --surface:rgba(255,255,255,.025);--surface-h:rgba(255,255,255,.055);
+  --border:rgba(255,255,255,.06);--border-h:rgba(255,255,255,.14);
+  --text:#edecf5;--muted:#8389a3;--dim:#4a4f64;
+  --accent:#7c3aed;--accent2:#0891b2;--accent3:#db2777;
+  --modal-bg:rgba(7,7,16,.95);--modal-card:#0c0c18;
+  --shadow:0 20px 60px rgba(0,0,0,.5);
+}
+
+/* ── LIGHT THEME ── */
+[data-theme="light"]{
+  --bg:#f8f9fc;--bg2:#eef0f6;
+  --surface:rgba(0,0,0,.02);--surface-h:rgba(0,0,0,.04);
+  --border:rgba(0,0,0,.08);--border-h:rgba(0,0,0,.15);
+  --text:#1a1a2e;--muted:#555b6e;--dim:#8a92a6;
+  --accent:#6d28d9;--accent2:#0e7490;--accent3:#be185d;
+  --modal-bg:rgba(0,0,0,.3);--modal-card:#fff;
+  --shadow:0 20px 60px rgba(0,0,0,.15);
+}
+
+--radius:18px;
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--text);
+  line-height:1.6;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  transition:background .3s,color .3s;
+}
+
+/* AURORA */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora::before,.aurora::after{content:'';position:absolute;width:70vw;height:70vw;border-radius:50%;filter:blur(120px);opacity:.3;animation:drift 22s ease-in-out infinite alternate}
+.aurora::before{background:radial-gradient(circle,#4338ca,transparent 70%);top:-20%;left:-15%}
+.aurora::after{background:radial-gradient(circle,#0e7490,transparent 70%);bottom:-25%;right:-15%;animation-delay:-8s}
+[data-theme="light"] .aurora::before,[data-theme="light"] .aurora::after{opacity:.08}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,-40px) scale(1.15)}}
+
+/* NOISE + GRID */
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.03;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+[data-theme="light"] .noise{opacity:.01}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(128,128,128,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(128,128,128,.02) 1px,transparent 1px);background-size:50px 50px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000,transparent);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000,transparent)}
+
+.wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:24px}
+
+/* HEADER */
+header{padding:50px 0 36px;border-bottom:1px solid var(--border);margin-bottom:32px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px}
+.header-left{flex:1;min-width:280px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:.72em;font-weight:600;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;background:rgba(124,58,237,.08);padding:5px 14px;border-radius:100px;border:1px solid rgba(124,58,237,.15);margin-bottom:20px}
+[data-theme="light"] .kicker{background:rgba(109,40,217,.06);border-color:rgba(109,40,217,.12)}
+.kicker .live{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1.title{font-size:2.8em;font-weight:800;line-height:.95;letter-spacing:-.03em;background:linear-gradient(135deg,#7c3aed,#0891b2,#db2777);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.subtitle{color:var(--muted);font-size:.95em;max-width:540px;margin-bottom:12px}
+.meta-row{display:flex;gap:16px;flex-wrap:wrap;font-size:.75em;color:var(--dim)}
+.meta-row span{display:flex;align-items:center;gap:5px}
+.meta-row .sep{width:3px;height:3px;border-radius:50%;background:var(--dim)}
+
+/* THEME TOGGLE */
+.theme-toggle{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:6px 16px;cursor:pointer;font-family:inherit;font-size:.82em;color:var(--muted);transition:all .25s}
+.theme-toggle:hover{border-color:var(--accent);color:var(--text)}
+.theme-toggle .icon{font-size:1.2em}
+
+/* TABS */
+.tabs{display:flex;gap:4px;margin-bottom:32px;position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:10px;border-radius:18px;border:1px solid var(--border)}
+.tab-btn{flex:1;padding:10px 16px;background:none;border:none;color:var(--muted);cursor:pointer;font-family:inherit;font-size:.85em;font-weight:500;border-radius:12px;transition:all .25s;white-space:nowrap}
+.tab-btn:hover{color:var(--text);background:var(--surface)}
+.tab-btn.active{color:var(--text);background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(8,145,178,.08));box-shadow:inset 0 0 0 1px rgba(124,58,237,.2)}
+.tab-body{display:none;animation:fadeUp .4s ease}
+.tab-body.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}
+.bento>*{border-radius:18px}
+.bento-why{grid-column:span 3;background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);padding:24px;position:relative;overflow:hidden}
+.bento-why::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 50%,rgba(124,58,237,.06),transparent 60%)}
+.bento-why p{position:relative;color:var(--text);font-size:1em;line-height:1.7}
+.bento-why .label{font-size:.7em;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;display:block;font-weight:600}
+.bento-stat{background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);padding:18px 14px;text-align:center;position:relative;overflow:hidden;transition:border-color .3s}
+.bento-stat:hover{border-color:var(--accent)}
+.bento-stat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.4}
+.bento-stat .num{font-size:1.8em;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.bento-stat .lbl{font-size:.62em;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:6px}
+
+/* SECTION HEADERS */
+.sec-head{font-size:1.25em;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:12px;letter-spacing:-.02em}
+.sec-head::before{content:'';width:5px;height:22px;border-radius:3px;background:linear-gradient(180deg,var(--accent),var(--accent2));box-shadow:0 0 10px rgba(124,58,237,.3)}
+.sec-head .count{font-size:.6em;color:var(--dim);background:var(--surface);padding:3px 10px;border-radius:100px;border:1px solid var(--border)}
+.divider{border:none;border-top:1px solid var(--border);margin:36px 0 28px;position:relative}
+.divider::after{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:80px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+
+/* NEWS BRIEFS — clickable, wrapping text */
+.brief-list{display:flex;flex-direction:column;gap:6px;margin-bottom:32px}
+.brief-item{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:14px;transition:all .25s;position:relative;overflow:hidden;cursor:pointer}
+.brief-item:hover{background:color-mix(in srgb,var(--bg) 85%,transparent);border-color:var(--border-h);transform:translateX(4px)}
+.brief-item:hover .brief-num{color:var(--c,var(--accent))}
+.brief-num{font-size:.9em;font-weight:700;color:var(--dim);min-width:28px;transition:color .25s;flex-shrink:0;margin-top:2px}
+.brief-tag{padding:2px 10px;border-radius:100px;font-size:.65em;font-weight:600;color:#fff;white-space:nowrap;flex-shrink:0;margin-top:2px}
+.brief-body{flex:1;min-width:0}
+.brief-title{font-size:.88em;font-weight:600;color:var(--text);margin-bottom:4px}
+.brief-text{font-size:.8em;color:var(--muted);line-height:1.5}
+.brief-score{font-size:1em;font-weight:700;color:var(--c,var(--accent));min-width:36px;text-align:right;flex-shrink:0;margin-top:2px}
+.brief-score small{font-size:.5em;color:var(--dim);font-weight:400}
+
+/* CONCEPT */
+.concept{background:linear-gradient(135deg,color-mix(in srgb,var(--bg2) 90%,transparent),var(--bg));border:1px solid rgba(124,58,237,.12);border-radius:20px;padding:30px;margin-bottom:32px;position:relative;overflow:hidden}
+.concept::before{content:'';position:absolute;top:-40%;right:-10%;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.06),transparent 70%);animation:drift 15s ease-in-out infinite alternate}
+.concept-label{display:inline-flex;align-items:center;gap:6px;font-size:.68em;font-weight:600;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;background:rgba(124,58,237,.1);padding:5px 14px;border-radius:100px;border:1px solid rgba(124,58,237,.15);margin-bottom:16px;position:relative}
+.concept h2{font-size:1.6em;font-weight:700;letter-spacing:-.03em;margin-bottom:6px;position:relative;line-height:1.2}
+.concept h2 em{font-style:italic;font-weight:500;color:var(--accent)}
+.concept .sub{font-style:italic;font-size:1.05em;color:var(--muted);margin-bottom:24px;position:relative}
+.concept p{margin-bottom:14px;color:var(--text);line-height:1.8;font-size:.92em;position:relative}
+.concept p:last-child{margin-bottom:0}
+.concept em{color:var(--accent);font-style:italic;font-weight:500}
+
+/* BRIEFING */
+.briefing-box{background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:20px;padding:28px;margin-bottom:32px}
+.briefing-box h2{font-size:1.4em;font-weight:700;letter-spacing:-.03em;margin-bottom:18px;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.briefing-box h2 em{font-style:italic;font-weight:500}
+.briefing-box p{margin-bottom:14px;color:var(--text);line-height:1.75;font-size:.92em}
+.briefing-box p:last-child{margin-bottom:0}
+
+/* SPOTLIGHT CARDS */
+.card{background:var(--surface);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:18px;padding:22px;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+.spotlight::before{content:'';position:absolute;inset:0;border-radius:18px;background:radial-gradient(circle 250px at var(--mx,50%) var(--my,50%),rgba(124,58,237,.04),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.spotlight:hover::before{opacity:1}
+.spotlight:hover{border-color:color-mix(in srgb,var(--c,var(--accent)) 30%,transparent);background:var(--surface-h);transform:translateY(-2px);box-shadow:var(--shadow)}
+
+/* CARD CONTENT */
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cat-pill{padding:4px 12px;border-radius:100px;font-size:.68em;font-weight:600;color:#fff}
+.cat-pill.small{padding:2px 8px;font-size:.6em}
+.card-score{font-size:1.1em;font-weight:700;color:var(--c,var(--accent));font-variant-numeric:tabular-nums}
+.card-score small{font-size:.5em;color:var(--dim);font-weight:400}
+.card-h{font-size:1.05em;font-weight:600;margin-bottom:10px;line-height:1.35;letter-spacing:-.01em}
+.card-sum{font-size:.87em;color:var(--muted);margin-bottom:14px;line-height:1.6}
+.card-why{background:rgba(124,58,237,.03);border-radius:12px;padding:14px;margin-bottom:14px;border-left:2px solid var(--c,var(--accent))}
+.card-why p{font-size:.85em;color:var(--text);margin-top:6px;line-height:1.6}
+.why-tag{font-size:.65em;color:var(--c,var(--accent));text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.card-bot{display:flex;justify-content:space-between;align-items:center}
+.src{font-size:.75em;color:var(--dim)}
+.card-actions{display:flex;gap:8px;align-items:center}
+.read-more-btn{padding:7px 14px;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--accent);cursor:pointer;font-family:inherit;font-size:.78em;font-weight:500;transition:all .25s}
+.read-more-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.open-link-btn{padding:7px 14px;background:var(--accent);border:1px solid var(--accent);border-radius:10px;color:#fff!important;text-decoration:none;font-size:.78em;font-weight:500;transition:all .25s;display:inline-block}
+.open-link-btn:hover{opacity:.85;transform:translateY(-1px)}
+.open-link-btn.small{padding:4px 10px;font-size:.72em}
+
+/* TOP 10 */
+.top10{display:flex;gap:18px}
+.rank{font-size:1.3em;font-weight:800;min-width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-variant-numeric:tabular-nums;flex-shrink:0}
+.top10-body{flex:1;min-width:0}
+.top10-body .card-top{margin-bottom:10px}
+
+/* TRENDS — expandable */
+.trend{display:flex;flex-direction:column;gap:0}
+.trend-header{display:flex;gap:16px;align-items:flex-start;cursor:pointer;user-select:none}
+.trend-emoji{font-size:1.8em;min-width:48px;text-align:center;filter:drop-shadow(0 0 8px rgba(124,58,237,.2))}
+.trend-info{flex:1}
+.trend-h{font-size:1.05em;color:var(--accent);margin-bottom:8px;font-weight:600}
+.trend-d{font-size:.86em;color:var(--muted);margin-bottom:8px;line-height:1.6}
+.trend-n{font-size:.72em;color:var(--muted);background:var(--surface);padding:3px 10px;border-radius:100px;border:1px solid var(--border)}
+.trend-expand{font-size:.8em;color:var(--dim);transition:transform .3s;flex-shrink:0;margin-top:8px}
+.trend.expanded .trend-expand{transform:rotate(180deg)}
+.trend-stories{max-height:0;overflow:hidden;transition:max-height .4s ease;margin-top:0}
+.trend.expanded .trend-stories{max-height:600px;margin-top:16px}
+.trend-stories-label{font-size:.72em;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:10px}
+.related-story{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--surface);border:1px solid var(--border);border-left:2px solid var(--c,var(--accent));border-radius:10px;margin-bottom:6px;transition:all .2s}
+.related-story:hover{background:var(--surface-h)}
+.related-title{flex:1;font-size:.85em;color:var(--text);font-weight:500}
+.related-score{font-size:.75em;color:var(--dim);font-weight:600}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:var(--modal-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease}
+.modal-overlay.active{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-card{background:var(--modal-card);border:1px solid var(--border);border-radius:20px;padding:32px;max-width:600px;width:100%;max-height:80vh;overflow-y:auto;box-shadow:var(--shadow);animation:slideUp .3s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:1.2em;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.modal-close:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.modal-cat{display:inline-block;padding:4px 12px;border-radius:100px;font-size:.7em;font-weight:600;color:#fff;margin-bottom:12px}
+.modal-title{font-size:1.3em;font-weight:700;margin-bottom:12px;line-height:1.3;letter-spacing:-.02em;padding-right:40px}
+.modal-score{font-size:.85em;color:var(--accent);font-weight:600;margin-bottom:16px}
+.modal-summary{font-size:.92em;color:var(--text);line-height:1.7;margin-bottom:20px}
+.modal-why{background:rgba(124,58,237,.04);border-radius:12px;padding:16px;margin-bottom:20px;border-left:3px solid var(--accent)}
+.modal-why-label{font-size:.7em;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:8px}
+.modal-why-text{font-size:.88em;color:var(--text);line-height:1.6}
+.modal-source{font-size:.8em;color:var(--dim);margin-bottom:16px}
+.modal-open-btn{display:inline-block;padding:10px 24px;background:var(--accent);color:#fff!important;text-decoration:none;border-radius:12px;font-size:.88em;font-weight:600;transition:all .25s}
+.modal-open-btn:hover{opacity:.85;transform:translateY(-1px)}
+
+/* SEARCH */
+.search{width:100%;padding:14px 20px;background:var(--surface);border:1px solid var(--border);border-radius:14px;color:var(--text);font-family:inherit;font-size:.9em;margin-bottom:18px;transition:all .25s}
+.search::placeholder{color:var(--dim)}
+.search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,58,237,.1)}
+.chips{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.chip{padding:7px 16px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c,var(--accent));border-radius:100px;color:var(--muted);cursor:pointer;font-family:inherit;font-size:.8em;font-weight:500;transition:all .25s}
+.chip:hover{color:var(--text);border-color:var(--c,var(--accent))}
+.chip.active{background:rgba(124,58,237,.12);color:var(--text);border-color:var(--accent)}
+
+.grid-cards{display:grid;gap:14px}
+.no-res{text-align:center;padding:50px;color:var(--dim);font-size:.9em}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(16px);transition:all .5s cubic-bezier(.4,0,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* FOOTER */
+footer{text-align:center;padding:40px 20px;border-top:1px solid var(--border);margin-top:50px;color:var(--dim);font-size:.8em}
+footer b{color:var(--accent);font-weight:500}
+
+/* MOBILE */
+@media(max-width:768px){.bento{grid-template-columns:1fr 1fr}.bento-why{grid-column:span 2}.bento-stat{grid-column:span 1}}
+@media(max-width:520px){h1.title{font-size:2em}.bento{grid-template-columns:1fr}.bento-why,.bento-stat{grid-column:span 1}.top10{flex-direction:column;gap:10px}.concept,.briefing-box{padding:22px}.tabs{flex-wrap:wrap}.tab-btn{flex:none;font-size:.78em}.brief-item{flex-wrap:wrap;gap:8px}.brief-body{flex:1 1 100%;order:-1}}
+</style>
+</head>
+<body>
+
+<div class="aurora"></div>
+<canvas id="bg-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;"></canvas>
+<div class="grid-bg"></div>
+<div class="noise"></div>
+
+<div class="wrap">
+  <header>
+    <div class="header-left">
+      <div class="kicker"><span class="live"></span> Daily Briefing</div>
+      <h1 class="title">AI News Daily</h1>
+      <p class="subtitle">Fresh AI, LLM & agentic intelligence — fetched, deduplicated, and ranked by importance. Updated every morning at 9 AM IST.</p>
+      <div class="meta-row"><span>2026-12-03 09:00 IST</span><span class="sep"></span><span>2026-12-03</span><span class="sep"></span><span>26 stories</span><span class="sep"></span><span>4 trends</span></div>
+    </div>
+    <button class="theme-toggle" id="themeToggle"><span class="icon">🌙</span><span id="themeLabel">Dark</span></button>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="home">Home</button>
+    <button class="tab-btn" data-tab="trends">Trends (4)</button>
+    <button class="tab-btn" data-tab="top10">Top 10</button>
+    <button class="tab-btn" data-tab="all">All (26)</button>
+  </div>
+
+  <!-- HOME -->
+  <div class="tab-body active" id="home">
+    <div class="bento">
+      <div class="bento-why reveal"><span class="label">Why Read This Today</span><p>Three frontier labs asked to be regulated in the same week, one of them delayed its own next training run, and Amazon released a trillion-parameter model with open weights. Meanwhile the practical race moved to how fast a model answers and where it runs. Today&#x27;s briefing separates the policy noise from the engineering that will actually change what you can build.</p></div>
+      <div class="bento-stat reveal"><div class="num" data-count="45">0</div><div class="lbl">Collected</div></div>
+      <div class="bento-stat reveal"><div class="num" data-count="26">0</div><div class="lbl">After Dedup</div></div>
+      <div class="bento-stat reveal"><div class="num" data-count="26">0</div><div class="lbl">Published</div></div>
+      <div class="bento-stat reveal"><div class="num" data-count="5">0</div><div class="lbl">Trends</div></div>
+    </div>
+
+    <h2 class="sec-head">Today's News at a Glance <span class="count">26 stories — click any to read more</span></h2>
+    <div class="brief-list">
+      <div class="brief-item spotlight" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Google launches Gemini 4 Live and Gemini 4 Live Translate&quot;, &quot;summary&quot;: &quot;Google announced two real-time audio models on 2 December. Gemini 4 Live cuts time to first audio by more than 3x versus Gemini 3.8 Live, adds an optional high thinking level, custom voice replication and proactive video. Gemini 4 Live Translate nearly halves the time before live translation starts across 70+ languages, with over 2,000 preset voices available to developers.&quot;, &quot;why_it_matters&quot;: &quot;Real-time voice is becoming the default interface for assistants, and a threefold latency cut moves conversational agents closer to the pace of human speech. The SynthID watermarking on every audio stream also sets a precedent for traceable synthetic media.&quot;, &quot;source&quot;: &quot;Google Blog&quot;, &quot;url&quot;: &quot;https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 9}'>
+        <span class="brief-num">01</span>
+        <span class="brief-tag" style="background:#7c3aed">LLM</span>
+        <div class="brief-body">
+          <div class="brief-title">Google launches Gemini 4 Live and Gemini 4 Live Translate</div>
+          <div class="brief-text">Google announced two real-time audio models on 2 December. Gemini 4 Live cuts time to first audio by more than 3x versus Gemini 3.8 Live, adds an optional high thinking level, c...</div>
+        </div>
+        <span class="brief-score" style="--c:#7c3aed">9<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Amazon releases Ergo, its first open-weights frontier model&quot;, &quot;summary&quot;: &quot;Amazon released Ergo, a 1.1-trillion-parameter mixture-of-experts model with roughly 55 billion active parameters, built for long-horizon agent tasks and co-designed around Trainium3. Weights are open, it is live on Amazon Bedrock and in the Kiro coding tool, and it can be self-hosted with SGLang or vLLM. Pricing is reported at $1 per million input tokens and $3 per million output tokens.&quot;, &quot;why_it_matters&quot;: &quot;This is the first time a hyperscaler has shipped a frontier-class model with open weights. It puts pressure on closed labs&#x27; pricing and gives teams a self-hostable option for agent workloads.&quot;, &quot;source&quot;: &quot;Singularity.Kiwi&quot;, &quot;url&quot;: &quot;https://singularity.kiwi/amazon-ergo-open-weights-model-2026/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 9}'>
+        <span class="brief-num">02</span>
+        <span class="brief-tag" style="background:#7c3aed">LLM</span>
+        <div class="brief-body">
+          <div class="brief-title">Amazon releases Ergo, its first open-weights frontier model</div>
+          <div class="brief-text">Amazon released Ergo, a 1.1-trillion-parameter mixture-of-experts model with roughly 55 billion active parameters, built for long-horizon agent tasks and co-designed around Trai...</div>
+        </div>
+        <span class="brief-score" style="--c:#7c3aed">9<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#dc2626" data-article='{&quot;title&quot;: &quot;Anthropic, OpenAI and Google DeepMind all call for binding AI regulation&quot;, &quot;summary&quot;: &quot;Within hours of each other, the three leading labs argued for outside limits on frontier AI. Dario Amodei published &#x27;We Must Pace the Frontier, Part 2&#x27;, proposing mandatory risk assessments, independent audits, embedded evaluators and a 60- to 90-day pause before a new model can be used to develop the next one. OpenAI&#x27;s Sam Altman and Greg Brockman proposed shared limits on how capable superintelligence may become relative to people, and Demis Hassabis endorsed a global pact built on humans always controlling AI.&quot;, &quot;why_it_matters&quot;: &quot;When the labs that benefit most from the current pace ask to be slowed by law, the debate shifts from whether to regulate to who writes the rules. Critics including David Sacks call the proposals regulatory capture, and eleven weeks after a similar call in September no law had passed.&quot;, &quot;source&quot;: &quot;Axios&quot;, &quot;url&quot;: &quot;https://www.axios.com/2026/12/02/anthropic-openai-google-ai-regulation-plea&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 9}'>
+        <span class="brief-num">03</span>
+        <span class="brief-tag" style="background:#dc2626">Safety</span>
+        <div class="brief-body">
+          <div class="brief-title">Anthropic, OpenAI and Google DeepMind all call for binding AI regulation</div>
+          <div class="brief-text">Within hours of each other, the three leading labs argued for outside limits on frontier AI. Dario Amodei published &#x27;We Must Pace the Frontier, Part 2&#x27;, proposing mandatory risk...</div>
+        </div>
+        <span class="brief-score" style="--c:#dc2626">9<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Mistral Cloud ships Z.ai&#x27;s GLM-5.4 on day zero&quot;, &quot;summary&quot;: &quot;Mistral Cloud now offers GLM-5.4, Z.ai&#x27;s flagship coding and agentic model, from the first day of its launch. The model brings advanced reasoning, image input and a 1M-token context window, and is built on Z.ai&#x27;s looped-transformer architecture. It is the first model from another lab hosted on Mistral Cloud.&quot;, &quot;why_it_matters&quot;: &quot;A European cloud hosting a Chinese lab&#x27;s flagship on launch day shows model distribution is decoupling from model ownership. For enterprises in regulated markets it creates a second supply route for frontier-class capability.&quot;, &quot;source&quot;: &quot;Mistral&quot;, &quot;url&quot;: &quot;https://mistral.ai/news/glm-5-4/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 8}'>
+        <span class="brief-num">04</span>
+        <span class="brief-tag" style="background:#7c3aed">LLM</span>
+        <div class="brief-body">
+          <div class="brief-title">Mistral Cloud ships Z.ai&#x27;s GLM-5.4 on day zero</div>
+          <div class="brief-text">Mistral Cloud now offers GLM-5.4, Z.ai&#x27;s flagship coding and agentic model, from the first day of its launch. The model brings advanced reasoning, image input and a 1M-token con...</div>
+        </div>
+        <span class="brief-score" style="--c:#7c3aed">8<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Subquadratic releases SubQ Savant with a 4M-token context window&quot;, &quot;summary&quot;: &quot;SubQ Savant is a reasoning model built on a sparse attention architecture whose compute per token stays constant even at very long context. It scores 92.6% on RULER at 4M tokens, 84.5% on AA-LCR and 68% on LongBench V2, and returns its first token in about 45 seconds at 4M tokens and 10.3 seconds at 1M. The company says it is roughly 20x cheaper than Sonnet for this class of work.&quot;, &quot;why_it_matters&quot;: &quot;Constant per-token compute at multi-million-token context attacks the quadratic cost that has capped long-context reasoning. If the retrieval numbers hold up, whole-repository and whole-corpus reasoning becomes a routine workload rather than a special case.&quot;, &quot;source&quot;: &quot;Subquadratic&quot;, &quot;url&quot;: &quot;https://subq.ai/introducing-subq-savant&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 8}'>
+        <span class="brief-num">05</span>
+        <span class="brief-tag" style="background:#7c3aed">LLM</span>
+        <div class="brief-body">
+          <div class="brief-title">Subquadratic releases SubQ Savant with a 4M-token context window</div>
+          <div class="brief-text">SubQ Savant is a reasoning model built on a sparse attention architecture whose compute per token stays constant even at very long context. It scores 92.6% on RULER at 4M tokens...</div>
+        </div>
+        <span class="brief-score" style="--c:#7c3aed">8<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#0891b2" data-article='{&quot;title&quot;: &quot;Ai2 releases MolmoWeb 2, open visual web agents trained with RL&quot;, &quot;summary&quot;: &quot;Ai2 released MolmoWeb 2, a family of visual web agents in 4B, 12B and 27B sizes, with weights, training data, the data pipeline, training code and an evaluation harness. The 27B model completes 46.0% of complex browsing tasks on Odysseys, ahead of the 44.5% reported for Claude Opus 4.6, and refuses 95.5% of harmful requests on WebTailBench-Refusals.&quot;, &quot;why_it_matters&quot;: &quot;Open web agents with a fully published training recipe give researchers a reproducible baseline for a capability that has stayed mostly proprietary. The refusal benchmark also makes safety behaviour measurable alongside task success.&quot;, &quot;source&quot;: &quot;Hugging Face / Ai2&quot;, &quot;url&quot;: &quot;https://huggingface.co/blog/allenai/molmoweb2&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 8}'>
+        <span class="brief-num">06</span>
+        <span class="brief-tag" style="background:#0891b2">Tools</span>
+        <div class="brief-body">
+          <div class="brief-title">Ai2 releases MolmoWeb 2, open visual web agents trained with RL</div>
+          <div class="brief-text">Ai2 released MolmoWeb 2, a family of visual web agents in 4B, 12B and 27B sizes, with weights, training data, the data pipeline, training code and an evaluation harness. The 27B...</div>
+        </div>
+        <span class="brief-score" style="--c:#0891b2">8<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#dc2626" data-article='{&quot;title&quot;: &quot;Anthropic delays next frontier pretraining run to January 2027&quot;, &quot;summary&quot;: &quot;Anthropic pushed the start of its next major pretraining run from November to January 2027 at the earliest, citing progress needed on protecting model weights from theft and on alignment. Dario Amodei said the delay was not a response to a specific incident but an attempt to hold the company to a higher safety standard, and that smaller-scale internal research continued.&quot;, &quot;why_it_matters&quot;: &quot;A frontier lab voluntarily slowing its own scaling timeline is a concrete test of whether safety commitments survive competitive pressure. It also sets a benchmark other labs will be compared against.&quot;, &quot;source&quot;: &quot;TheDayAfterAI&quot;, &quot;url&quot;: &quot;https://www.thedayafterai.com/weekly/chatbots-agents-2026-12-02&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 8}'>
+        <span class="brief-num">07</span>
+        <span class="brief-tag" style="background:#dc2626">Safety</span>
+        <div class="brief-body">
+          <div class="brief-title">Anthropic delays next frontier pretraining run to January 2027</div>
+          <div class="brief-text">Anthropic pushed the start of its next major pretraining run from November to January 2027 at the earliest, citing progress needed on protecting model weights from theft and on ...</div>
+        </div>
+        <span class="brief-score" style="--c:#dc2626">8<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#dc2626" data-article='{&quot;title&quot;: &quot;EU bans AI nudification tools as deepfake marking rules take effect&quot;, &quot;summary&quot;: &quot;From 2 December, systems that generate non-consensual sexual or intimate content may not be placed on the EU market or used within it under Regulation 2024/1689. Providers selling generative AI into Europe must also mark output machine-readably. Penalties reach 35 million euros or 7% of worldwide turnover.&quot;, &quot;why_it_matters&quot;: &quot;This is the first hard enforcement date under the EU AI Act with teeth behind it. It forces every generative vendor selling into Europe to change both product policy and output pipelines, not just publish a statement.&quot;, &quot;source&quot;: &quot;Nakoda News&quot;, &quot;url&quot;: &quot;https://news.nakoda.ai/regions/global&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 8}'>
+        <span class="brief-num">08</span>
+        <span class="brief-tag" style="background:#dc2626">Safety</span>
+        <div class="brief-body">
+          <div class="brief-title">EU bans AI nudification tools as deepfake marking rules take effect</div>
+          <div class="brief-text">From 2 December, systems that generate non-consensual sexual or intimate content may not be placed on the EU market or used within it under Regulation 2024/1689. Providers selli...</div>
+        </div>
+        <span class="brief-score" style="--c:#dc2626">8<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#d97706" data-article='{&quot;title&quot;: &quot;AWS and Anthropic let customers run Claude inside their own data centers&quot;, &quot;summary&quot;: &quot;At AWS re:Invent, AWS and Anthropic said customers can run Claude inference on-premises through AWS AI Factories, where AWS installs and operates the infrastructure on the customer&#x27;s site. Claude Opus, Sonnet, Haiku and Fable are offered, with AWS Nitro v7 providing zero operator access. Akbank, Forlex and Petrobras were named as customers.&quot;, &quot;why_it_matters&quot;: &quot;Sovereign and regulated buyers have treated data residency as a blocker for frontier models. Running inference on-premises with no operator access removes that blocker and opens government and financial workloads.&quot;, &quot;source&quot;: &quot;News Insight AI&quot;, &quot;url&quot;: &quot;https://news-insight-ai.web.app/en/news/20261203_ai-news-daily&quot;, &quot;category&quot;: &quot;Industry&quot;, &quot;importance&quot;: 8}'>
+        <span class="brief-num">09</span>
+        <span class="brief-tag" style="background:#d97706">Industry</span>
+        <div class="brief-body">
+          <div class="brief-title">AWS and Anthropic let customers run Claude inside their own data centers</div>
+          <div class="brief-text">At AWS re:Invent, AWS and Anthropic said customers can run Claude inference on-premises through AWS AI Factories, where AWS installs and operates the infrastructure on the custo...</div>
+        </div>
+        <span class="brief-score" style="--c:#d97706">8<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#d97706" data-article='{&quot;title&quot;: &quot;Google overtakes Anthropic in OpenRouter model spending for the first time in 2026&quot;, &quot;summary&quot;: &quot;Google&#x27;s models took 51.5% of what OpenRouter users spent on Google and Anthropic models, up more than 10 percentage points in a week, according to Yahoo Finance. Google had already passed OpenAI earlier in the year.&quot;, &quot;why_it_matters&quot;: &quot;Developer spend on routing platforms is an early signal of which model families teams actually build on. A ten-point weekly swing suggests buyers switch fast when a new model lands with better price or latency.&quot;, &quot;source&quot;: &quot;Yahoo Finance&quot;, &quot;url&quot;: &quot;https://finance.yahoo.com/technology/ai/articles/google-overtook-anthropic-ai-model-201617821.html&quot;, &quot;category&quot;: &quot;Industry&quot;, &quot;importance&quot;: 7}'>
+        <span class="brief-num">10</span>
+        <span class="brief-tag" style="background:#d97706">Industry</span>
+        <div class="brief-body">
+          <div class="brief-title">Google overtakes Anthropic in OpenRouter model spending for the first time in 2026</div>
+          <div class="brief-text">Google&#x27;s models took 51.5% of what OpenRouter users spent on Google and Anthropic models, up more than 10 percentage points in a week, according to Yahoo Finance. Google had alr...</div>
+        </div>
+        <span class="brief-score" style="--c:#d97706">7<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#059669" data-article='{&quot;title&quot;: &quot;Berkeley&#x27;s FrontierCS 2 tests whether AI agents can improve real research code&quot;, &quot;summary&quot;: &quot;Researchers took 48 published papers across 13 computer science fields, removed the code implementing each paper&#x27;s key contribution, and gave AI agents five hours to build something better. Claude Opus 5.5 passed 28 of 48 challenges, with Gemini 4 Carbon and Gemini 4 Argon at 26 each. In a 12-agent evaluation, no agent passed 16 of the challenges.&quot;, &quot;why_it_matters&quot;: &quot;A benchmark that deletes the published solution is a harder test of genuine research contribution than solving coding puzzles. The large gap between models and the failures on a third of tasks show where automation still stops.&quot;, &quot;source&quot;: &quot;The Neuron&quot;, &quot;url&quot;: &quot;https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-3-2026/&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}'>
+        <span class="brief-num">11</span>
+        <span class="brief-tag" style="background:#059669">Research</span>
+        <div class="brief-body">
+          <div class="brief-title">Berkeley&#x27;s FrontierCS 2 tests whether AI agents can improve real research code</div>
+          <div class="brief-text">Researchers took 48 published papers across 13 computer science fields, removed the code implementing each paper&#x27;s key contribution, and gave AI agents five hours to build somet...</div>
+        </div>
+        <span class="brief-score" style="--c:#059669">7<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#059669" data-article='{&quot;title&quot;: &quot;Google DeepMind releases CellGemma to speed up cancer drug screening&quot;, &quot;summary&quot;: &quot;CellGemma is an open-weight model built on Gemma 4 E4B that predicts how human cells respond to drugs, immune signals and CRISPR edits. It assigns a token to each of nearly 20,000 human genes and represents a cell as a sequence of its active genes, and is small enough to run on a single workstation GPU. It is Apache 2.0 and restricted to research, not clinical use.&quot;, &quot;why_it_matters&quot;: &quot;A model one-sixth the size of DeepMind&#x27;s previous cell-analysis model that still screens thousands of treatments virtually lowers the cost of early drug discovery for labs without large compute.&quot;, &quot;source&quot;: &quot;CodeGurus&quot;, &quot;url&quot;: &quot;https://codegurus.eu/cellgemma-model-built-to-help-accelerate-discovery-of-new-cancer-therapies/&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}'>
+        <span class="brief-num">12</span>
+        <span class="brief-tag" style="background:#059669">Research</span>
+        <div class="brief-body">
+          <div class="brief-title">Google DeepMind releases CellGemma to speed up cancer drug screening</div>
+          <div class="brief-text">CellGemma is an open-weight model built on Gemma 4 E4B that predicts how human cells respond to drugs, immune signals and CRISPR edits. It assigns a token to each of nearly 20,0...</div>
+        </div>
+        <span class="brief-score" style="--c:#059669">7<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#dc2626" data-article='{&quot;title&quot;: &quot;Anthropic flags weakened confidence in two post-quantum encryption standards&quot;, &quot;summary&quot;: &quot;Anthropic said an algorithm it developed lowered its long-term confidence in two major post-quantum standards, ML-KEM and ML-DSA, with four papers showing unreleased Claude models could solve some of the math securing them. Anthropic still recommends migrating to post-quantum cryptography using hybrid schemes and crypto-agile systems.&quot;, &quot;why_it_matters&quot;: &quot;If frontier models can erode the assumptions behind newly standardised cryptography, the migration timeline for every organisation needs revisiting. The recommendation to keep moving, but with hybrid and agile designs, is the practical takeaway.&quot;, &quot;source&quot;: &quot;AI Morning Brief&quot;, &quot;url&quot;: &quot;https://ai.zhudong.net/en/&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 7}'>
+        <span class="brief-num">13</span>
+        <span class="brief-tag" style="background:#dc2626">Safety</span>
+        <div class="brief-body">
+          <div class="brief-title">Anthropic flags weakened confidence in two post-quantum encryption standards</div>
+          <div class="brief-text">Anthropic said an algorithm it developed lowered its long-term confidence in two major post-quantum standards, ML-KEM and ML-DSA, with four papers showing unreleased Claude mode...</div>
+        </div>
+        <span class="brief-score" style="--c:#dc2626">7<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;OpenAI ships GPT-6.2 Cyber with early access through Codex and Bedrock&quot;, &quot;summary&quot;: &quot;OpenAI released GPT-6.2 Cyber, a security-focused model it says has stronger offensive and defensive cybersecurity capability and better token efficiency. Access runs through the API, Codex and Amazon Bedrock, with eligible AWS customers using it to find and test exploitable flaws in their own systems. No public benchmarks were included in the announcement.&quot;, &quot;why_it_matters&quot;: &quot;Security teams are the first group getting purpose-built frontier models, and the absence of published benchmarks makes independent evaluation hard. Dual-use access controls on a model like this will be watched closely.&quot;, &quot;source&quot;: &quot;Coding Delta&quot;, &quot;url&quot;: &quot;https://codingdelta.com/news/topics/ai-models&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 7}'>
+        <span class="brief-num">14</span>
+        <span class="brief-tag" style="background:#7c3aed">LLM</span>
+        <div class="brief-body">
+          <div class="brief-title">OpenAI ships GPT-6.2 Cyber with early access through Codex and Bedrock</div>
+          <div class="brief-text">OpenAI released GPT-6.2 Cyber, a security-focused model it says has stronger offensive and defensive cybersecurity capability and better token efficiency. Access runs through th...</div>
+        </div>
+        <span class="brief-score" style="--c:#7c3aed">7<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Kimi K3 arrives on Modal with shared API access&quot;, &quot;summary&quot;: &quot;Moonshot&#x27;s Kimi K3 is now available on Modal. It is described as a 2.8-trillion-parameter mixture-of-experts system with native vision and a 1M-token context window, activating a fraction of its experts per token, and is positioned as an open 3T-class model for long-horizon coding, knowledge work and reasoning.&quot;, &quot;why_it_matters&quot;: &quot;A model in the 3-trillion-parameter class appearing on a serverless GPU platform changes what a small team can rent by the hour. It also widens the open-weight frontier beyond the US and European labs.&quot;, &quot;source&quot;: &quot;DailySynapse&quot;, &quot;url&quot;: &quot;https://dailysynapse.com/news/kimi-k3-arrives-on-modal-with-shared-api-access/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 7}'>
+        <span class="brief-num">15</span>
+        <span class="brief-tag" style="background:#7c3aed">LLM</span>
+        <div class="brief-body">
+          <div class="brief-title">Kimi K3 arrives on Modal with shared API access</div>
+          <div class="brief-text">Moonshot&#x27;s Kimi K3 is now available on Modal. It is described as a 2.8-trillion-parameter mixture-of-experts system with native vision and a 1M-token context window, activating ...</div>
+        </div>
+        <span class="brief-score" style="--c:#7c3aed">7<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#0891b2" data-article='{&quot;title&quot;: &quot;Bret Taylor open-sources Truss, a language designed for agent-written code&quot;, &quot;summary&quot;: &quot;Truss is an Apache 2.0 prototype programming language built on the premise that code will be written mainly by AI agents. It uses contracts that require providers to supply proofs of conformance alongside implementations. Taylor calls it a conversation starter rather than a finished system, and it appeared on Hacker News the same day.&quot;, &quot;why_it_matters&quot;: &quot;If agents write most code, the language&#x27;s job shifts from being readable by humans to being checkable by machines. Contract-and-proof syntax is an early concrete proposal for that shift.&quot;, &quot;source&quot;: &quot;Emergent&quot;, &quot;url&quot;: &quot;https://emergent.sh/news/truss-bret-taylor-s-language-agent-written&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 7}'>
+        <span class="brief-num">16</span>
+        <span class="brief-tag" style="background:#0891b2">Tools</span>
+        <div class="brief-body">
+          <div class="brief-title">Bret Taylor open-sources Truss, a language designed for agent-written code</div>
+          <div class="brief-text">Truss is an Apache 2.0 prototype programming language built on the premise that code will be written mainly by AI agents. It uses contracts that require providers to supply proo...</div>
+        </div>
+        <span class="brief-score" style="--c:#0891b2">7<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#0891b2" data-article='{&quot;title&quot;: &quot;Cerium puts Claude Code, Codex, Cursor and six other harnesses in one thread&quot;, &quot;summary&quot;: &quot;A Show HN project, Cerium, is a local-first workspace that wraps nine coding harnesses, including Claude Code, Codex, Cursor, OpenCode, Antigravity, GitHub Copilot, Grok Build and Devin, into a single conversation. It uses no custom agent loop or API proxy: adapters normalise each CLI&#x27;s protocol into a local SQLite event log, and cross-agent delegation runs over an injected local MCP server.&quot;, &quot;why_it_matters&quot;: &quot;Developers already juggle several paid coding agents and lose context when one hits a usage cap. Normalising them into one thread with shared checkpoints is a practical answer that does not require anyone&#x27;s API keys.&quot;, &quot;source&quot;: &quot;AI News&quot;, &quot;url&quot;: &quot;https://ainews.cc/en/news/show-hn-cerium-run-claude-code-codex-and-cursor-in-one-thread&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 7}'>
+        <span class="brief-num">17</span>
+        <span class="brief-tag" style="background:#0891b2">Tools</span>
+        <div class="brief-body">
+          <div class="brief-title">Cerium puts Claude Code, Codex, Cursor and six other harnesses in one thread</div>
+          <div class="brief-text">A Show HN project, Cerium, is a local-first workspace that wraps nine coding harnesses, including Claude Code, Codex, Cursor, OpenCode, Antigravity, GitHub Copilot, Grok Build a...</div>
+        </div>
+        <span class="brief-score" style="--c:#0891b2">7<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#059669" data-article='{&quot;title&quot;: &quot;Native Compressed Attention lets existing models run at 4-8x KV compression&quot;, &quot;summary&quot;: &quot;Native Compressed Attention is a trainable attention mechanism that lets an already-pretrained model attend over a chunkwise-compressed KV cache after short fine-tuning. It applies non-uniform compression, keeping important tokens per chunk as anchors and giving each head its own anchor budget. Applied to three 4B models with 2,000 training steps and 0.2-1.4% extra parameters, it matched uncompressed scores at 4-8x compression, with an estimated throughput gain up to 3.5x on one model.&quot;, &quot;why_it_matters&quot;: &quot;KV cache size is the binding constraint on long-context serving economics. A retrofit that works on existing checkpoints, rather than requiring pretraining with compressed attention, is far cheaper to adopt.&quot;, &quot;source&quot;: &quot;ArXivSignals&quot;, &quot;url&quot;: &quot;https://arxivsignals.io/papers/2612.00550&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}'>
+        <span class="brief-num">18</span>
+        <span class="brief-tag" style="background:#059669">Research</span>
+        <div class="brief-body">
+          <div class="brief-title">Native Compressed Attention lets existing models run at 4-8x KV compression</div>
+          <div class="brief-text">Native Compressed Attention is a trainable attention mechanism that lets an already-pretrained model attend over a chunkwise-compressed KV cache after short fine-tuning. It appl...</div>
+        </div>
+        <span class="brief-score" style="--c:#059669">7<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#059669" data-article='{&quot;title&quot;: &quot;Lattice builds general-purpose predictive models from tabular pretraining&quot;, &quot;summary&quot;: &quot;Lattice is a family of small tabular foundation models, roughly 10M and 38M parameters, pretrained on large-scale synthetic tabular tasks and adapted to new problems by in-context learning without fine-tuning. It outperforms strong task-specific tabular methods on TabArena, TALENT, BeyondArena and TabBench-Bio, and transfers to frozen image and audio embeddings for few-shot classification.&quot;, &quot;why_it_matters&quot;: &quot;Most enterprise data is tabular, and most of it is still handled by gradient-boosted trees rather than foundation models. A 10M-parameter model that beats tuned baselines and transfers across modalities is a credible challenger.&quot;, &quot;source&quot;: &quot;ArXivSignals&quot;, &quot;url&quot;: &quot;https://arxivsignals.io/papers/2612.02229&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}'>
+        <span class="brief-num">19</span>
+        <span class="brief-tag" style="background:#059669">Research</span>
+        <div class="brief-body">
+          <div class="brief-title">Lattice builds general-purpose predictive models from tabular pretraining</div>
+          <div class="brief-text">Lattice is a family of small tabular foundation models, roughly 10M and 38M parameters, pretrained on large-scale synthetic tabular tasks and adapted to new problems by in-conte...</div>
+        </div>
+        <span class="brief-score" style="--c:#059669">7<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#059669" data-article='{&quot;title&quot;: &quot;Duet-PRM separates plan errors from execution errors in reasoning models&quot;, &quot;summary&quot;: &quot;Duet-PRM is a generative process reward model that predicts plan-level reliability and step-level correctness as two separate signals instead of one step reward. Supervision is built automatically from multiple independent executions, with no human annotation. It reaches the highest average Best-of-8 accuracy, 63.4%, among the evaluated process reward models, closing 14.0% of the gap between majority voting and oracle accuracy.&quot;, &quot;why_it_matters&quot;: &quot;Process reward models are the main lever for test-time compute, and conflating bad plans with bad steps wastes that compute. Splitting the two signals also lets the model repair a plan mid-generation rather than only rank finished answers.&quot;, &quot;source&quot;: &quot;mastoxiv / arXiv cs.AI&quot;, &quot;url&quot;: &quot;https://mastoxiv.page/@arXiv_csAI_bot/117716010503260544&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}'>
+        <span class="brief-num">20</span>
+        <span class="brief-tag" style="background:#059669">Research</span>
+        <div class="brief-body">
+          <div class="brief-title">Duet-PRM separates plan errors from execution errors in reasoning models</div>
+          <div class="brief-text">Duet-PRM is a generative process reward model that predicts plan-level reliability and step-level correctness as two separate signals instead of one step reward. Supervision is ...</div>
+        </div>
+        <span class="brief-score" style="--c:#059669">7<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Tencent Hunyuan releases two open-weight models in its Hy-MT3 family&quot;, &quot;summary&quot;: &quot;Tencent Hunyuan published Hy-MT3-7B and Hy-MT3-1.8B with open weights. Neither model offers a reasoning mode, according to the data ModelsBay checked, which places them as compact translation-focused models rather than general reasoners.&quot;, &quot;why_it_matters&quot;: &quot;Small open models aimed at a single task are becoming the practical default for on-device and high-volume workloads. Tencent shipping weights continues the pattern of Chinese labs setting the open-weight release cadence.&quot;, &quot;source&quot;: &quot;ModelsBay&quot;, &quot;url&quot;: &quot;https://modelsbay.io/en/news/tencent-hunyuan-releases-two-open-weight-models-in-its-hy-mt3-family-20261202/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 6}'>
+        <span class="brief-num">21</span>
+        <span class="brief-tag" style="background:#7c3aed">LLM</span>
+        <div class="brief-body">
+          <div class="brief-title">Tencent Hunyuan releases two open-weight models in its Hy-MT3 family</div>
+          <div class="brief-text">Tencent Hunyuan published Hy-MT3-7B and Hy-MT3-1.8B with open weights. Neither model offers a reasoning mode, according to the data ModelsBay checked, which places them as compa...</div>
+        </div>
+        <span class="brief-score" style="--c:#7c3aed">6<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#0891b2" data-article='{&quot;title&quot;: &quot;Resident runs local LLM agents on 1GB of memory with MCP tools&quot;, &quot;summary&quot;: &quot;A developer released Resident, a local LLM app that supports models running in as little as 1GB of memory and can load more than 70 tools from MCP servers such as Linear and GitHub, announced in a Show HN post.&quot;, &quot;why_it_matters&quot;: &quot;Agent tooling has assumed a cloud model and a big context window. Fitting a working agent with real integrations into 1GB makes offline and low-cost deployment viable.&quot;, &quot;source&quot;: &quot;Emergent&quot;, &quot;url&quot;: &quot;https://emergent.sh/news/resident-runs-local-llm-agents-1gb-mcp-tools&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 6}'>
+        <span class="brief-num">22</span>
+        <span class="brief-tag" style="background:#0891b2">Tools</span>
+        <div class="brief-body">
+          <div class="brief-title">Resident runs local LLM agents on 1GB of memory with MCP tools</div>
+          <div class="brief-text">A developer released Resident, a local LLM app that supports models running in as little as 1GB of memory and can load more than 70 tools from MCP servers such as Linear and Git...</div>
+        </div>
+        <span class="brief-score" style="--c:#0891b2">6<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#0891b2" data-article='{&quot;title&quot;: &quot;CrowdGPT aims to train an open model on idle consumer GPUs&quot;, &quot;summary&quot;: &quot;CrowdGPT is an open-source, community-run project that trains a shared model on computers people already own instead of data-centre hardware. Its GPL-3.0 client is a single auditable Python file, and the project drew enough interest on release that its servers crashed.&quot;, &quot;why_it_matters&quot;: &quot;Distributed training over volunteer hardware has failed before on coordination and bandwidth. A working version would change who can afford to train a model, and the auditability of the client is the right design choice for that trust problem.&quot;, &quot;source&quot;: &quot;Logic and Layers&quot;, &quot;url&quot;: &quot;https://logicandlayers.com/crowdgpt-train-ai-gpu/&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 6}'>
+        <span class="brief-num">23</span>
+        <span class="brief-tag" style="background:#0891b2">Tools</span>
+        <div class="brief-body">
+          <div class="brief-title">CrowdGPT aims to train an open model on idle consumer GPUs</div>
+          <div class="brief-text">CrowdGPT is an open-source, community-run project that trains a shared model on computers people already own instead of data-centre hardware. Its GPL-3.0 client is a single audi...</div>
+        </div>
+        <span class="brief-score" style="--c:#0891b2">6<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#059669" data-article='{&quot;title&quot;: &quot;NVIDIA proposes AXPO for multimodal agentic reasoning&quot;, &quot;summary&quot;: &quot;Agent Explorative Policy Optimization (AXPO) targets reinforcement learning for multimodal agentic reasoning. Across nine multimodal benchmarks and three scales of Qwen3-VL-Thinking, SFT plus AXPO beats SFT plus GRPO by about 1.8 points in average Pass@1 and Pass@4 at 8B, and the 8B model with AXPO surpasses the 32B base model on Pass@4 with four times fewer parameters.&quot;, &quot;why_it_matters&quot;: &quot;Getting a 4x smaller model past a larger one on agentic tasks is the kind of efficiency result that changes deployment choices. It also shows exploration strategy, not just data scale, is where RL gains are coming from.&quot;, &quot;source&quot;: &quot;NVIDIA Research&quot;, &quot;url&quot;: &quot;https://research.nvidia.com/publication/2026-12_agent-explorative-policy-optimization-multimodal-agentic-reasoning&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 6}'>
+        <span class="brief-num">24</span>
+        <span class="brief-tag" style="background:#059669">Research</span>
+        <div class="brief-body">
+          <div class="brief-title">NVIDIA proposes AXPO for multimodal agentic reasoning</div>
+          <div class="brief-text">Agent Explorative Policy Optimization (AXPO) targets reinforcement learning for multimodal agentic reasoning. Across nine multimodal benchmarks and three scales of Qwen3-VL-Thin...</div>
+        </div>
+        <span class="brief-score" style="--c:#059669">6<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#d97706" data-article='{&quot;title&quot;: &quot;Nvidia and SpaceX take data-centre compute to orbit&quot;, &quot;summary&quot;: &quot;Nvidia and SpaceX unveiled an orbital compute unit that connects 72 Rubin GPUs and 36 other components, and Nvidia says it matches the compute density of a ground rack in about a third of the space. The design is radiation tolerant, recovers from single-event upsets and sheds heat through deployable radiators.&quot;, &quot;why_it_matters&quot;: &quot;Power and land are the physical limits on AI capacity on the ground. Orbital compute is far from economical today, but the engineering is being taken seriously by the two companies best placed to try it.&quot;, &quot;source&quot;: &quot;Auckland Society for AI&quot;, &quot;url&quot;: &quot;https://asai.nz/insights/daily-ai-news/&quot;, &quot;category&quot;: &quot;Industry&quot;, &quot;importance&quot;: 6}'>
+        <span class="brief-num">25</span>
+        <span class="brief-tag" style="background:#d97706">Industry</span>
+        <div class="brief-body">
+          <div class="brief-title">Nvidia and SpaceX take data-centre compute to orbit</div>
+          <div class="brief-text">Nvidia and SpaceX unveiled an orbital compute unit that connects 72 Rubin GPUs and 36 other components, and Nvidia says it matches the compute density of a ground rack in about ...</div>
+        </div>
+        <span class="brief-score" style="--c:#d97706">6<small>/10</small></span>
+      </div>
+      <div class="brief-item spotlight" style="--c:#dc2626" data-article='{&quot;title&quot;: &quot;Bernie Sanders calls AI a national emergency and seeks a pause on advanced models&quot;, &quot;summary&quot;: &quot;Senator Bernie Sanders called AI a &#x27;national emergency&#x27; from the Senate floor, citing warnings from researchers about catastrophic risk, and said he wants legislation in the coming weeks that pauses advanced AI and bans superintelligence.&quot;, &quot;why_it_matters&quot;: &quot;Legislative language this specific, from a senator with a national platform, moves the US debate from hearings to drafting. Whether it advances or stalls, it sets the terms the industry will have to answer to.&quot;, &quot;source&quot;: &quot;Glass Epoch&quot;, &quot;url&quot;: &quot;https://glassepoch.com/daily&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 6}'>
+        <span class="brief-num">26</span>
+        <span class="brief-tag" style="background:#dc2626">Safety</span>
+        <div class="brief-body">
+          <div class="brief-title">Bernie Sanders calls AI a national emergency and seeks a pause on advanced models</div>
+          <div class="brief-text">Senator Bernie Sanders called AI a &#x27;national emergency&#x27; from the Senate floor, citing warnings from researchers about catastrophic risk, and said he wants legislation in the com...</div>
+        </div>
+        <span class="brief-score" style="--c:#dc2626">6<small>/10</small></span>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="concept reveal">
+      <span class="concept-label">Concept of the Day</span>
+      <h2>The Real-Time Turn</h2>
+      <p class="sub">Why 2026&#x27;s model race stopped being about benchmark scores and started being about milliseconds and postcodes</p>
+      <p>For most of the last three years the question about a model was how high it scored. This week the interesting numbers were different. Google&#x27;s Gemini 4 Live returns its first audio in <em>0.39 seconds</em>, down from more than a second. Subquadratic&#x27;s Savant keeps <em>compute per token constant</em> at four million tokens. AWS will run Claude <em>inside your own building</em>. None of those are benchmark results. All of them decide whether a product feels usable.</p>
+<p>Latency compounds in ways scores do not. A voice assistant that answers in a second invites interruption and half-finished sentences; one that answers in under 400 milliseconds supports the ordinary rhythm of conversation, which is roughly a fifth of a second for a back-channel and under a second for a turn. Google reports that its voice-agent task completion score on Tau Voice v2 rose from 65.1% to 79.6% in the same generation that cut latency. Speed and reliability moved together, because a slow agent also loses the thread.</p>
+<p>Location is the second half of the same shift. Regulated buyers have treated data residency as a hard blocker, so the most capable models were unavailable to exactly the institutions with the most sensitive work. AWS AI Factories puts inference on the customer&#x27;s premises with what AWS calls zero operator access, so neither the cloud operator nor the model provider can reach the data. Sovereign AI programmes stop being a procurement problem and become an architecture choice.</p>
+<p>Long context fits the same pattern. The reason four million tokens matters is not that anyone reads four million tokens; it is that at that length you can skip a lossy retrieval pipeline and reason over the whole repository or document set. SubQ&#x27;s claim is about economics as much as accuracy: constant per-token compute means the bill does not explode as the input grows.</p>
+<p>The through-line is that the hard problems are moving from capability to delivery. A model that is three points better on a benchmark but two seconds slower, or unavailable in the customer&#x27;s jurisdiction, loses the deal. The labs that win the next year may be the ones that treat milliseconds and postcodes as first-class engineering targets rather than as deployment details.</p>
+<p>There is a caution in this. Speed and locality are easy to measure and easy to market, and neither says anything about whether the model is right. The week also brought a benchmark where agents had to beat published research code and failed a third of the time, and a lab publicly delaying its next training run over safety. Being fast and close is not the same as being correct.</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="briefing-box reveal">
+      <h2>The State of AI <em>2026-12-03</em></h2>
+      <p>The week&#x27;s clearest signal came from the three biggest labs at once. Anthropic, OpenAI and Google DeepMind each published proposals for binding external limits on frontier AI within hours of one another, and Anthropic separately pushed its next major pretraining run from November to January 2027 at the earliest. When the companies that gain most from speed ask to be slowed by law, the argument is no longer about whether rules will exist but about who writes them.</p>
+<p>On the product side, Google shipped Gemini 4 Live and Gemini 4 Live Translate, cutting time to first audio by more than three times and nearly halving the wait before live translation begins across 70-plus languages. Amazon released Ergo, a 1.1-trillion-parameter mixture-of-experts model with open weights, live on Bedrock and self-hostable with vLLM or SGLang. Subquadratic&#x27;s Savant brought a 4-million-token context window at constant compute per token.</p>
+<p>Distribution changed too. Mistral Cloud began hosting Z.ai&#x27;s GLM-5.4 on its launch day, the first model from another lab on that platform, and AWS and Anthropic said customers can now run Claude inference inside their own data centres through AWS AI Factories, with Akbank, Forlex and Petrobras named as early users.</p>
+<p>Research moved toward efficiency rather than scale. A 4B model trained with NVIDIA&#x27;s AXPO policy optimisation passed a 32B baseline on agentic benchmarks, Native Compressed Attention matched uncompressed quality at 4-8x KV compression on existing checkpoints, and a 10-million-parameter tabular model beat tuned task-specific methods. Berkeley&#x27;s FrontierCS 2 also showed the limits: given five hours to beat published research code, the best agent passed 28 of 48 challenges.</p>
+<p>Regulation got a deadline. From 2 December, systems generating non-consensual intimate imagery may not be sold or used in the EU, and providers selling generative AI into Europe must mark output machine-readably, with fines up to 35 million euros or 7% of worldwide turnover. In the US, Senator Bernie Sanders called AI a national emergency and said he wants legislation within weeks to pause advanced AI and ban superintelligence.</p>
+    </div>
+  </div>
+
+  <!-- TRENDS -->
+  <div class="tab-body" id="trends">
+    <h2 class="sec-head">Emerging Trends <span class="count">Click to expand</span></h2>
+    <div class="grid-cards">
+      <div class="card spotlight trend" style="--c:var(--accent)" data-trend="0">
+        <div class="trend-header">
+          <div class="trend-emoji">🔥</div>
+          <div class="trend-info">
+            <h3 class="trend-h">Latency and location replace raw capability as the selling point</h3>
+            <p class="trend-d">The week&#x27;s releases were judged on where inference runs and how fast the first token or first audio arrives, not only on benchmark scores. Google cut time to first audio by more than 3x, AWS put Claude inside customer data centres, and SubQ kept per-token compute flat at 4M tokens. Buyers are paying for responsiveness and control of the compute, not just for the smartest model.</p>
+            <span class="trend-n">2 stories</span>
+          </div>
+          <span class="trend-expand">▼</span>
+        </div>
+        <div class="trend-stories">
+          <div class="trend-stories-label">Related stories (2)</div>
+          <div class="trend-story-list"><div class="trend-story">Google launches Gemini 4 Live and Gemini 4 Live Translate</div><div class="trend-story">Subquadratic releases SubQ Savant with a 4M-token context window</div></div>
+        </div>
+      </div>
+      <div class="card spotlight trend" style="--c:var(--accent)" data-trend="1">
+        <div class="trend-header">
+          <div class="trend-emoji">🚀</div>
+          <div class="trend-info">
+            <h3 class="trend-h">The frontier lab opens its weights</h3>
+            <p class="trend-d">Amazon shipped Ergo, a 1.1-trillion-parameter model with open weights, alongside open releases from Ai2, Tencent and Moonshot. The open-weight frontier is no longer a step behind the closed one, and hyperscalers are now participants rather than spectators.</p>
+            <span class="trend-n">3 stories</span>
+          </div>
+          <span class="trend-expand">▼</span>
+        </div>
+        <div class="trend-stories">
+          <div class="trend-stories-label">Related stories (3)</div>
+          <div class="trend-story-list"><div class="trend-story">Ai2 releases MolmoWeb 2, open visual web agents trained with RL</div><div class="trend-story">Kimi K3 arrives on Modal with shared API access</div><div class="trend-story">Tencent Hunyuan releases two open-weight models in its Hy-MT3 family</div></div>
+        </div>
+      </div>
+      <div class="card spotlight trend" style="--c:var(--accent)" data-trend="2">
+        <div class="trend-header">
+          <div class="trend-emoji">🧠</div>
+          <div class="trend-info">
+            <h3 class="trend-h">Safety moves from statements to deadlines and delays</h3>
+            <p class="trend-d">Anthropic delayed its next pretraining run, three labs published proposals for binding law, the EU&#x27;s nudification ban and machine-readable marking rules took effect with fines up to 7% of turnover, and US senators began drafting a pause. Commitments now come with dates, which makes them checkable.</p>
+            <span class="trend-n">0 stories</span>
+          </div>
+          <span class="trend-expand">▼</span>
+        </div>
+        <div class="trend-stories">
+          <div class="trend-stories-label">Related stories (0)</div>
+          <div class="trend-story-list"></div>
+        </div>
+      </div>
+      <div class="card spotlight trend" style="--c:var(--accent)" data-trend="3">
+        <div class="trend-header">
+          <div class="trend-emoji">⚠️</div>
+          <div class="trend-info">
+            <h3 class="trend-h">Efficiency research beats scale on the benchmark table</h3>
+            <p class="trend-d">A 4B model with a better exploration policy passed a 32B baseline, an 8B-scale retrofit matched uncompressed quality at 8x KV compression, and a 10M-parameter tabular model beat tuned task-specific methods. The gains this week came from better training signals and cheaper attention, not from more GPUs.</p>
+            <span class="trend-n">4 stories</span>
+          </div>
+          <span class="trend-expand">▼</span>
+        </div>
+        <div class="trend-stories">
+          <div class="trend-stories-label">Related stories (4)</div>
+          <div class="trend-story-list"><div class="trend-story">Native Compressed Attention lets existing models run at 4-8x KV compression</div><div class="trend-story">Lattice builds general-purpose predictive models from tabular pretraining</div><div class="trend-story">Duet-PRM separates plan errors from execution errors in reasoning models</div><div class="trend-story">NVIDIA proposes AXPO for multimodal agentic reasoning</div></div>
+        </div>
+      </div>
+      </div>
+  </div>
+
+  <!-- TOP 10 -->
+  <div class="tab-body" id="top10">
+    <h2 class="sec-head">Top 10 Ranked Updates</h2>
+    <p style="color:var(--muted);font-size:.85em;margin-bottom:22px">Click "Open" to read the full article in a new tab, or "Read More" for details.</p>
+    <div class="grid-cards">
+      <div class="card spotlight top10" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Google launches Gemini 4 Live and Gemini 4 Live Translate&quot;, &quot;summary&quot;: &quot;Google announced two real-time audio models on 2 December. Gemini 4 Live cuts time to first audio by more than 3x versus Gemini 3.8 Live, adds an optional high thinking level, custom voice replication and proactive video. Gemini 4 Live Translate nearly halves the time before live translation starts across 70+ languages, with over 2,000 preset voices available to developers.&quot;, &quot;why_it_matters&quot;: &quot;Real-time voice is becoming the default interface for assistants, and a threefold latency cut moves conversational agents closer to the pace of human speech. The SynthID watermarking on every audio stream also sets a precedent for traceable synthetic media.&quot;, &quot;source&quot;: &quot;Google Blog&quot;, &quot;url&quot;: &quot;https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 9}'>
+        <div class="rank" style="background:linear-gradient(135deg,#7c3aed,#7c3aed88)">01</div>
+        <div class="card-body">
+          <span class="card-cat" style="background:#7c3aed">LLM</span>
+          <h3 class="card-title">Google launches Gemini 4 Live and Gemini 4 Live Translate</h3>
+          <p class="card-summary">Google announced two real-time audio models on 2 December. Gemini 4 Live cuts time to first audio by more than 3x versus Gemini 3.8 Live, adds an optional high thinking level, custom voice replication and proactive video.</p>
+          <div class="card-actions">
+            <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener" class="open-btn" style="--c:#7c3aed">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Google launches Gemini 4 Live and Gemini 4 Live Translate&quot;, &quot;summary&quot;: &quot;Google announced two real-time audio models on 2 December. Gemini 4 Live cuts time to first audio by more than 3x versus Gemini 3.8 Live, adds an optional high thinking level, custom voice replication and proactive video. Gemini 4 Live Translate nearly halves the time before live translation starts across 70+ languages, with over 2,000 preset voices available to developers.&quot;, &quot;why_it_matters&quot;: &quot;Real-time voice is becoming the default interface for assistants, and a threefold latency cut moves conversational agents closer to the pace of human speech. The SynthID watermarking on every audio stream also sets a precedent for traceable synthetic media.&quot;, &quot;source&quot;: &quot;Google Blog&quot;, &quot;url&quot;: &quot;https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 9}' style="--c:#7c3aed">Read More</button>
+          </div>
+          <div class="card-meta">Google Blog &middot; Score: 9/10</div>
+        </div>
+      </div>
+      <div class="card spotlight top10" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Amazon releases Ergo, its first open-weights frontier model&quot;, &quot;summary&quot;: &quot;Amazon released Ergo, a 1.1-trillion-parameter mixture-of-experts model with roughly 55 billion active parameters, built for long-horizon agent tasks and co-designed around Trainium3. Weights are open, it is live on Amazon Bedrock and in the Kiro coding tool, and it can be self-hosted with SGLang or vLLM. Pricing is reported at $1 per million input tokens and $3 per million output tokens.&quot;, &quot;why_it_matters&quot;: &quot;This is the first time a hyperscaler has shipped a frontier-class model with open weights. It puts pressure on closed labs&#x27; pricing and gives teams a self-hostable option for agent workloads.&quot;, &quot;source&quot;: &quot;Singularity.Kiwi&quot;, &quot;url&quot;: &quot;https://singularity.kiwi/amazon-ergo-open-weights-model-2026/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 9}'>
+        <div class="rank" style="background:linear-gradient(135deg,#7c3aed,#7c3aed88)">02</div>
+        <div class="card-body">
+          <span class="card-cat" style="background:#7c3aed">LLM</span>
+          <h3 class="card-title">Amazon releases Ergo, its first open-weights frontier model</h3>
+          <p class="card-summary">Amazon released Ergo, a 1.1-trillion-parameter mixture-of-experts model with roughly 55 billion active parameters, built for long-horizon agent tasks and co-designed around Trainium3. Weights are open, it is live on Amazon Bedrock and in the Kiro coding tool, and it can be self-hosted with SGLang or vLLM.</p>
+          <div class="card-actions">
+            <a href="https://singularity.kiwi/amazon-ergo-open-weights-model-2026/" target="_blank" rel="noopener" class="open-btn" style="--c:#7c3aed">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Amazon releases Ergo, its first open-weights frontier model&quot;, &quot;summary&quot;: &quot;Amazon released Ergo, a 1.1-trillion-parameter mixture-of-experts model with roughly 55 billion active parameters, built for long-horizon agent tasks and co-designed around Trainium3. Weights are open, it is live on Amazon Bedrock and in the Kiro coding tool, and it can be self-hosted with SGLang or vLLM. Pricing is reported at $1 per million input tokens and $3 per million output tokens.&quot;, &quot;why_it_matters&quot;: &quot;This is the first time a hyperscaler has shipped a frontier-class model with open weights. It puts pressure on closed labs&#x27; pricing and gives teams a self-hostable option for agent workloads.&quot;, &quot;source&quot;: &quot;Singularity.Kiwi&quot;, &quot;url&quot;: &quot;https://singularity.kiwi/amazon-ergo-open-weights-model-2026/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 9}' style="--c:#7c3aed">Read More</button>
+          </div>
+          <div class="card-meta">Singularity.Kiwi &middot; Score: 9/10</div>
+        </div>
+      </div>
+      <div class="card spotlight top10" style="--c:#dc2626" data-article='{&quot;title&quot;: &quot;Anthropic, OpenAI and Google DeepMind all call for binding AI regulation&quot;, &quot;summary&quot;: &quot;Within hours of each other, the three leading labs argued for outside limits on frontier AI. Dario Amodei published &#x27;We Must Pace the Frontier, Part 2&#x27;, proposing mandatory risk assessments, independent audits, embedded evaluators and a 60- to 90-day pause before a new model can be used to develop the next one. OpenAI&#x27;s Sam Altman and Greg Brockman proposed shared limits on how capable superintelligence may become relative to people, and Demis Hassabis endorsed a global pact built on humans always controlling AI.&quot;, &quot;why_it_matters&quot;: &quot;When the labs that benefit most from the current pace ask to be slowed by law, the debate shifts from whether to regulate to who writes the rules. Critics including David Sacks call the proposals regulatory capture, and eleven weeks after a similar call in September no law had passed.&quot;, &quot;source&quot;: &quot;Axios&quot;, &quot;url&quot;: &quot;https://www.axios.com/2026/12/02/anthropic-openai-google-ai-regulation-plea&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 9}'>
+        <div class="rank" style="background:linear-gradient(135deg,#dc2626,#dc262688)">03</div>
+        <div class="card-body">
+          <span class="card-cat" style="background:#dc2626">Safety</span>
+          <h3 class="card-title">Anthropic, OpenAI and Google DeepMind all call for binding AI regulation</h3>
+          <p class="card-summary">Within hours of each other, the three leading labs argued for outside limits on frontier AI. Dario Amodei published &#x27;We Must Pace the Frontier, Part 2&#x27;, proposing mandatory risk assessments, independent audits, embedded evaluators and a 60- to 90-day pause before a new model can be used to develop the next one.</p>
+          <div class="card-actions">
+            <a href="https://www.axios.com/2026/12/02/anthropic-openai-google-ai-regulation-plea" target="_blank" rel="noopener" class="open-btn" style="--c:#dc2626">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Anthropic, OpenAI and Google DeepMind all call for binding AI regulation&quot;, &quot;summary&quot;: &quot;Within hours of each other, the three leading labs argued for outside limits on frontier AI. Dario Amodei published &#x27;We Must Pace the Frontier, Part 2&#x27;, proposing mandatory risk assessments, independent audits, embedded evaluators and a 60- to 90-day pause before a new model can be used to develop the next one. OpenAI&#x27;s Sam Altman and Greg Brockman proposed shared limits on how capable superintelligence may become relative to people, and Demis Hassabis endorsed a global pact built on humans always controlling AI.&quot;, &quot;why_it_matters&quot;: &quot;When the labs that benefit most from the current pace ask to be slowed by law, the debate shifts from whether to regulate to who writes the rules. Critics including David Sacks call the proposals regulatory capture, and eleven weeks after a similar call in September no law had passed.&quot;, &quot;source&quot;: &quot;Axios&quot;, &quot;url&quot;: &quot;https://www.axios.com/2026/12/02/anthropic-openai-google-ai-regulation-plea&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 9}' style="--c:#dc2626">Read More</button>
+          </div>
+          <div class="card-meta">Axios &middot; Score: 9/10</div>
+        </div>
+      </div>
+      <div class="card spotlight top10" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Mistral Cloud ships Z.ai&#x27;s GLM-5.4 on day zero&quot;, &quot;summary&quot;: &quot;Mistral Cloud now offers GLM-5.4, Z.ai&#x27;s flagship coding and agentic model, from the first day of its launch. The model brings advanced reasoning, image input and a 1M-token context window, and is built on Z.ai&#x27;s looped-transformer architecture. It is the first model from another lab hosted on Mistral Cloud.&quot;, &quot;why_it_matters&quot;: &quot;A European cloud hosting a Chinese lab&#x27;s flagship on launch day shows model distribution is decoupling from model ownership. For enterprises in regulated markets it creates a second supply route for frontier-class capability.&quot;, &quot;source&quot;: &quot;Mistral&quot;, &quot;url&quot;: &quot;https://mistral.ai/news/glm-5-4/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 8}'>
+        <div class="rank" style="background:linear-gradient(135deg,#7c3aed,#7c3aed88)">04</div>
+        <div class="card-body">
+          <span class="card-cat" style="background:#7c3aed">LLM</span>
+          <h3 class="card-title">Mistral Cloud ships Z.ai&#x27;s GLM-5.4 on day zero</h3>
+          <p class="card-summary">Mistral Cloud now offers GLM-5.4, Z.ai&#x27;s flagship coding and agentic model, from the first day of its launch. The model brings advanced reasoning, image input and a 1M-token context window, and is built on Z.ai&#x27;s looped-transformer architecture.</p>
+          <div class="card-actions">
+            <a href="https://mistral.ai/news/glm-5-4/" target="_blank" rel="noopener" class="open-btn" style="--c:#7c3aed">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Mistral Cloud ships Z.ai&#x27;s GLM-5.4 on day zero&quot;, &quot;summary&quot;: &quot;Mistral Cloud now offers GLM-5.4, Z.ai&#x27;s flagship coding and agentic model, from the first day of its launch. The model brings advanced reasoning, image input and a 1M-token context window, and is built on Z.ai&#x27;s looped-transformer architecture. It is the first model from another lab hosted on Mistral Cloud.&quot;, &quot;why_it_matters&quot;: &quot;A European cloud hosting a Chinese lab&#x27;s flagship on launch day shows model distribution is decoupling from model ownership. For enterprises in regulated markets it creates a second supply route for frontier-class capability.&quot;, &quot;source&quot;: &quot;Mistral&quot;, &quot;url&quot;: &quot;https://mistral.ai/news/glm-5-4/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 8}' style="--c:#7c3aed">Read More</button>
+          </div>
+          <div class="card-meta">Mistral &middot; Score: 8/10</div>
+        </div>
+      </div>
+      <div class="card spotlight top10" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Subquadratic releases SubQ Savant with a 4M-token context window&quot;, &quot;summary&quot;: &quot;SubQ Savant is a reasoning model built on a sparse attention architecture whose compute per token stays constant even at very long context. It scores 92.6% on RULER at 4M tokens, 84.5% on AA-LCR and 68% on LongBench V2, and returns its first token in about 45 seconds at 4M tokens and 10.3 seconds at 1M. The company says it is roughly 20x cheaper than Sonnet for this class of work.&quot;, &quot;why_it_matters&quot;: &quot;Constant per-token compute at multi-million-token context attacks the quadratic cost that has capped long-context reasoning. If the retrieval numbers hold up, whole-repository and whole-corpus reasoning becomes a routine workload rather than a special case.&quot;, &quot;source&quot;: &quot;Subquadratic&quot;, &quot;url&quot;: &quot;https://subq.ai/introducing-subq-savant&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 8}'>
+        <div class="rank" style="background:linear-gradient(135deg,#7c3aed,#7c3aed88)">05</div>
+        <div class="card-body">
+          <span class="card-cat" style="background:#7c3aed">LLM</span>
+          <h3 class="card-title">Subquadratic releases SubQ Savant with a 4M-token context window</h3>
+          <p class="card-summary">SubQ Savant is a reasoning model built on a sparse attention architecture whose compute per token stays constant even at very long context. It scores 92.6% on RULER at 4M tokens, 84.5% on AA-LCR and 68% on LongBench V2, and returns its first token in about 45 seconds at 4M tokens and 10.3 seconds at 1M.</p>
+          <div class="card-actions">
+            <a href="https://subq.ai/introducing-subq-savant" target="_blank" rel="noopener" class="open-btn" style="--c:#7c3aed">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Subquadratic releases SubQ Savant with a 4M-token context window&quot;, &quot;summary&quot;: &quot;SubQ Savant is a reasoning model built on a sparse attention architecture whose compute per token stays constant even at very long context. It scores 92.6% on RULER at 4M tokens, 84.5% on AA-LCR and 68% on LongBench V2, and returns its first token in about 45 seconds at 4M tokens and 10.3 seconds at 1M. The company says it is roughly 20x cheaper than Sonnet for this class of work.&quot;, &quot;why_it_matters&quot;: &quot;Constant per-token compute at multi-million-token context attacks the quadratic cost that has capped long-context reasoning. If the retrieval numbers hold up, whole-repository and whole-corpus reasoning becomes a routine workload rather than a special case.&quot;, &quot;source&quot;: &quot;Subquadratic&quot;, &quot;url&quot;: &quot;https://subq.ai/introducing-subq-savant&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 8}' style="--c:#7c3aed">Read More</button>
+          </div>
+          <div class="card-meta">Subquadratic &middot; Score: 8/10</div>
+        </div>
+      </div>
+      <div class="card spotlight top10" style="--c:#0891b2" data-article='{&quot;title&quot;: &quot;Ai2 releases MolmoWeb 2, open visual web agents trained with RL&quot;, &quot;summary&quot;: &quot;Ai2 released MolmoWeb 2, a family of visual web agents in 4B, 12B and 27B sizes, with weights, training data, the data pipeline, training code and an evaluation harness. The 27B model completes 46.0% of complex browsing tasks on Odysseys, ahead of the 44.5% reported for Claude Opus 4.6, and refuses 95.5% of harmful requests on WebTailBench-Refusals.&quot;, &quot;why_it_matters&quot;: &quot;Open web agents with a fully published training recipe give researchers a reproducible baseline for a capability that has stayed mostly proprietary. The refusal benchmark also makes safety behaviour measurable alongside task success.&quot;, &quot;source&quot;: &quot;Hugging Face / Ai2&quot;, &quot;url&quot;: &quot;https://huggingface.co/blog/allenai/molmoweb2&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 8}'>
+        <div class="rank" style="background:linear-gradient(135deg,#0891b2,#0891b288)">06</div>
+        <div class="card-body">
+          <span class="card-cat" style="background:#0891b2">Tools</span>
+          <h3 class="card-title">Ai2 releases MolmoWeb 2, open visual web agents trained with RL</h3>
+          <p class="card-summary">Ai2 released MolmoWeb 2, a family of visual web agents in 4B, 12B and 27B sizes, with weights, training data, the data pipeline, training code and an evaluation harness. The 27B model completes 46.0% of complex browsing tasks on Odysseys, ahead of the 44.5% reported for Claude Opus 4.6, and refuses 95.5% of harmful requests on WebTailBench-Refusals..</p>
+          <div class="card-actions">
+            <a href="https://huggingface.co/blog/allenai/molmoweb2" target="_blank" rel="noopener" class="open-btn" style="--c:#0891b2">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Ai2 releases MolmoWeb 2, open visual web agents trained with RL&quot;, &quot;summary&quot;: &quot;Ai2 released MolmoWeb 2, a family of visual web agents in 4B, 12B and 27B sizes, with weights, training data, the data pipeline, training code and an evaluation harness. The 27B model completes 46.0% of complex browsing tasks on Odysseys, ahead of the 44.5% reported for Claude Opus 4.6, and refuses 95.5% of harmful requests on WebTailBench-Refusals.&quot;, &quot;why_it_matters&quot;: &quot;Open web agents with a fully published training recipe give researchers a reproducible baseline for a capability that has stayed mostly proprietary. The refusal benchmark also makes safety behaviour measurable alongside task success.&quot;, &quot;source&quot;: &quot;Hugging Face / Ai2&quot;, &quot;url&quot;: &quot;https://huggingface.co/blog/allenai/molmoweb2&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 8}' style="--c:#0891b2">Read More</button>
+          </div>
+          <div class="card-meta">Hugging Face / Ai2 &middot; Score: 8/10</div>
+        </div>
+      </div>
+      <div class="card spotlight top10" style="--c:#dc2626" data-article='{&quot;title&quot;: &quot;Anthropic delays next frontier pretraining run to January 2027&quot;, &quot;summary&quot;: &quot;Anthropic pushed the start of its next major pretraining run from November to January 2027 at the earliest, citing progress needed on protecting model weights from theft and on alignment. Dario Amodei said the delay was not a response to a specific incident but an attempt to hold the company to a higher safety standard, and that smaller-scale internal research continued.&quot;, &quot;why_it_matters&quot;: &quot;A frontier lab voluntarily slowing its own scaling timeline is a concrete test of whether safety commitments survive competitive pressure. It also sets a benchmark other labs will be compared against.&quot;, &quot;source&quot;: &quot;TheDayAfterAI&quot;, &quot;url&quot;: &quot;https://www.thedayafterai.com/weekly/chatbots-agents-2026-12-02&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 8}'>
+        <div class="rank" style="background:linear-gradient(135deg,#dc2626,#dc262688)">07</div>
+        <div class="card-body">
+          <span class="card-cat" style="background:#dc2626">Safety</span>
+          <h3 class="card-title">Anthropic delays next frontier pretraining run to January 2027</h3>
+          <p class="card-summary">Anthropic pushed the start of its next major pretraining run from November to January 2027 at the earliest, citing progress needed on protecting model weights from theft and on alignment. Dario Amodei said the delay was not a response to a specific incident but an attempt to hold the company to a higher safety standard, and that smaller-scale internal research continued..</p>
+          <div class="card-actions">
+            <a href="https://www.thedayafterai.com/weekly/chatbots-agents-2026-12-02" target="_blank" rel="noopener" class="open-btn" style="--c:#dc2626">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Anthropic delays next frontier pretraining run to January 2027&quot;, &quot;summary&quot;: &quot;Anthropic pushed the start of its next major pretraining run from November to January 2027 at the earliest, citing progress needed on protecting model weights from theft and on alignment. Dario Amodei said the delay was not a response to a specific incident but an attempt to hold the company to a higher safety standard, and that smaller-scale internal research continued.&quot;, &quot;why_it_matters&quot;: &quot;A frontier lab voluntarily slowing its own scaling timeline is a concrete test of whether safety commitments survive competitive pressure. It also sets a benchmark other labs will be compared against.&quot;, &quot;source&quot;: &quot;TheDayAfterAI&quot;, &quot;url&quot;: &quot;https://www.thedayafterai.com/weekly/chatbots-agents-2026-12-02&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 8}' style="--c:#dc2626">Read More</button>
+          </div>
+          <div class="card-meta">TheDayAfterAI &middot; Score: 8/10</div>
+        </div>
+      </div>
+      <div class="card spotlight top10" style="--c:#dc2626" data-article='{&quot;title&quot;: &quot;EU bans AI nudification tools as deepfake marking rules take effect&quot;, &quot;summary&quot;: &quot;From 2 December, systems that generate non-consensual sexual or intimate content may not be placed on the EU market or used within it under Regulation 2024/1689. Providers selling generative AI into Europe must also mark output machine-readably. Penalties reach 35 million euros or 7% of worldwide turnover.&quot;, &quot;why_it_matters&quot;: &quot;This is the first hard enforcement date under the EU AI Act with teeth behind it. It forces every generative vendor selling into Europe to change both product policy and output pipelines, not just publish a statement.&quot;, &quot;source&quot;: &quot;Nakoda News&quot;, &quot;url&quot;: &quot;https://news.nakoda.ai/regions/global&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 8}'>
+        <div class="rank" style="background:linear-gradient(135deg,#dc2626,#dc262688)">08</div>
+        <div class="card-body">
+          <span class="card-cat" style="background:#dc2626">Safety</span>
+          <h3 class="card-title">EU bans AI nudification tools as deepfake marking rules take effect</h3>
+          <p class="card-summary">From 2 December, systems that generate non-consensual sexual or intimate content may not be placed on the EU market or used within it under Regulation 2024/1689. Providers selling generative AI into Europe must also mark output machine-readably.</p>
+          <div class="card-actions">
+            <a href="https://news.nakoda.ai/regions/global" target="_blank" rel="noopener" class="open-btn" style="--c:#dc2626">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;EU bans AI nudification tools as deepfake marking rules take effect&quot;, &quot;summary&quot;: &quot;From 2 December, systems that generate non-consensual sexual or intimate content may not be placed on the EU market or used within it under Regulation 2024/1689. Providers selling generative AI into Europe must also mark output machine-readably. Penalties reach 35 million euros or 7% of worldwide turnover.&quot;, &quot;why_it_matters&quot;: &quot;This is the first hard enforcement date under the EU AI Act with teeth behind it. It forces every generative vendor selling into Europe to change both product policy and output pipelines, not just publish a statement.&quot;, &quot;source&quot;: &quot;Nakoda News&quot;, &quot;url&quot;: &quot;https://news.nakoda.ai/regions/global&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 8}' style="--c:#dc2626">Read More</button>
+          </div>
+          <div class="card-meta">Nakoda News &middot; Score: 8/10</div>
+        </div>
+      </div>
+      <div class="card spotlight top10" style="--c:#d97706" data-article='{&quot;title&quot;: &quot;AWS and Anthropic let customers run Claude inside their own data centers&quot;, &quot;summary&quot;: &quot;At AWS re:Invent, AWS and Anthropic said customers can run Claude inference on-premises through AWS AI Factories, where AWS installs and operates the infrastructure on the customer&#x27;s site. Claude Opus, Sonnet, Haiku and Fable are offered, with AWS Nitro v7 providing zero operator access. Akbank, Forlex and Petrobras were named as customers.&quot;, &quot;why_it_matters&quot;: &quot;Sovereign and regulated buyers have treated data residency as a blocker for frontier models. Running inference on-premises with no operator access removes that blocker and opens government and financial workloads.&quot;, &quot;source&quot;: &quot;News Insight AI&quot;, &quot;url&quot;: &quot;https://news-insight-ai.web.app/en/news/20261203_ai-news-daily&quot;, &quot;category&quot;: &quot;Industry&quot;, &quot;importance&quot;: 8}'>
+        <div class="rank" style="background:linear-gradient(135deg,#d97706,#d9770688)">09</div>
+        <div class="card-body">
+          <span class="card-cat" style="background:#d97706">Industry</span>
+          <h3 class="card-title">AWS and Anthropic let customers run Claude inside their own data centers</h3>
+          <p class="card-summary">At AWS re:Invent, AWS and Anthropic said customers can run Claude inference on-premises through AWS AI Factories, where AWS installs and operates the infrastructure on the customer&#x27;s site. Claude Opus, Sonnet, Haiku and Fable are offered, with AWS Nitro v7 providing zero operator access.</p>
+          <div class="card-actions">
+            <a href="https://news-insight-ai.web.app/en/news/20261203_ai-news-daily" target="_blank" rel="noopener" class="open-btn" style="--c:#d97706">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;AWS and Anthropic let customers run Claude inside their own data centers&quot;, &quot;summary&quot;: &quot;At AWS re:Invent, AWS and Anthropic said customers can run Claude inference on-premises through AWS AI Factories, where AWS installs and operates the infrastructure on the customer&#x27;s site. Claude Opus, Sonnet, Haiku and Fable are offered, with AWS Nitro v7 providing zero operator access. Akbank, Forlex and Petrobras were named as customers.&quot;, &quot;why_it_matters&quot;: &quot;Sovereign and regulated buyers have treated data residency as a blocker for frontier models. Running inference on-premises with no operator access removes that blocker and opens government and financial workloads.&quot;, &quot;source&quot;: &quot;News Insight AI&quot;, &quot;url&quot;: &quot;https://news-insight-ai.web.app/en/news/20261203_ai-news-daily&quot;, &quot;category&quot;: &quot;Industry&quot;, &quot;importance&quot;: 8}' style="--c:#d97706">Read More</button>
+          </div>
+          <div class="card-meta">News Insight AI &middot; Score: 8/10</div>
+        </div>
+      </div>
+      <div class="card spotlight top10" style="--c:#d97706" data-article='{&quot;title&quot;: &quot;Google overtakes Anthropic in OpenRouter model spending for the first time in 2026&quot;, &quot;summary&quot;: &quot;Google&#x27;s models took 51.5% of what OpenRouter users spent on Google and Anthropic models, up more than 10 percentage points in a week, according to Yahoo Finance. Google had already passed OpenAI earlier in the year.&quot;, &quot;why_it_matters&quot;: &quot;Developer spend on routing platforms is an early signal of which model families teams actually build on. A ten-point weekly swing suggests buyers switch fast when a new model lands with better price or latency.&quot;, &quot;source&quot;: &quot;Yahoo Finance&quot;, &quot;url&quot;: &quot;https://finance.yahoo.com/technology/ai/articles/google-overtook-anthropic-ai-model-201617821.html&quot;, &quot;category&quot;: &quot;Industry&quot;, &quot;importance&quot;: 7}'>
+        <div class="rank" style="background:linear-gradient(135deg,#d97706,#d9770688)">10</div>
+        <div class="card-body">
+          <span class="card-cat" style="background:#d97706">Industry</span>
+          <h3 class="card-title">Google overtakes Anthropic in OpenRouter model spending for the first time in 2026</h3>
+          <p class="card-summary">Google&#x27;s models took 51.5% of what OpenRouter users spent on Google and Anthropic models, up more than 10 percentage points in a week, according to Yahoo Finance. Google had already passed OpenAI earlier in the year..</p>
+          <div class="card-actions">
+            <a href="https://finance.yahoo.com/technology/ai/articles/google-overtook-anthropic-ai-model-201617821.html" target="_blank" rel="noopener" class="open-btn" style="--c:#d97706">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Google overtakes Anthropic in OpenRouter model spending for the first time in 2026&quot;, &quot;summary&quot;: &quot;Google&#x27;s models took 51.5% of what OpenRouter users spent on Google and Anthropic models, up more than 10 percentage points in a week, according to Yahoo Finance. Google had already passed OpenAI earlier in the year.&quot;, &quot;why_it_matters&quot;: &quot;Developer spend on routing platforms is an early signal of which model families teams actually build on. A ten-point weekly swing suggests buyers switch fast when a new model lands with better price or latency.&quot;, &quot;source&quot;: &quot;Yahoo Finance&quot;, &quot;url&quot;: &quot;https://finance.yahoo.com/technology/ai/articles/google-overtook-anthropic-ai-model-201617821.html&quot;, &quot;category&quot;: &quot;Industry&quot;, &quot;importance&quot;: 7}' style="--c:#d97706">Read More</button>
+          </div>
+          <div class="card-meta">Yahoo Finance &middot; Score: 7/10</div>
+        </div>
+      </div>
+      </div>
+  </div>
+
+  <!-- ALL -->
+  <div class="tab-body" id="all">
+    <h2 class="sec-head">All Articles</h2>
+    <input type="text" class="search" id="searchInput" placeholder="Search articles by title or keyword...">
+    <div class="chips" id="chips"><button class="chip" data-filter="Industry" style="--c:#d97706">Industry</button>
+      <button class="chip" data-filter="LLM" style="--c:#7c3aed">LLM</button>
+      <button class="chip" data-filter="Research" style="--c:#059669">Research</button>
+      <button class="chip" data-filter="Safety" style="--c:#dc2626">Safety</button>
+      <button class="chip" data-filter="Tools" style="--c:#0891b2">Tools</button></div>
+    <div class="grid-cards" id="cardGrid">
+      <div class="card spotlight" data-category="LLM" data-title="google launches gemini 4 live and gemini 4 live translate" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Google launches Gemini 4 Live and Gemini 4 Live Translate&quot;, &quot;summary&quot;: &quot;Google announced two real-time audio models on 2 December. Gemini 4 Live cuts time to first audio by more than 3x versus Gemini 3.8 Live, adds an optional high thinking level, custom voice replication and proactive video. Gemini 4 Live Translate nearly halves the time before live translation starts across 70+ languages, with over 2,000 preset voices available to developers.&quot;, &quot;why_it_matters&quot;: &quot;Real-time voice is becoming the default interface for assistants, and a threefold latency cut moves conversational agents closer to the pace of human speech. The SynthID watermarking on every audio stream also sets a precedent for traceable synthetic media.&quot;, &quot;source&quot;: &quot;Google Blog&quot;, &quot;url&quot;: &quot;https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 9}'>
+        <span class="card-cat" style="background:#7c3aed">LLM</span>
+          <h3 class="card-title">Google launches Gemini 4 Live and Gemini 4 Live Translate</h3>
+          <p class="card-summary">Google announced two real-time audio models on 2 December. Gemini 4 Live cuts time to first audio by more than 3x versus Gemini 3.8 Live, adds an optional high thinking level, custom voice replication and proactive video. Gemini 4 Live Translate nearly halves the time before live translation starts across 70+ languages, with over 2,000 preset voices available to developers.</p>
+          <div class="card-actions">
+            <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener" class="open-btn" style="--c:#7c3aed">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Google launches Gemini 4 Live and Gemini 4 Live Translate&quot;, &quot;summary&quot;: &quot;Google announced two real-time audio models on 2 December. Gemini 4 Live cuts time to first audio by more than 3x versus Gemini 3.8 Live, adds an optional high thinking level, custom voice replication and proactive video. Gemini 4 Live Translate nearly halves the time before live translation starts across 70+ languages, with over 2,000 preset voices available to developers.&quot;, &quot;why_it_matters&quot;: &quot;Real-time voice is becoming the default interface for assistants, and a threefold latency cut moves conversational agents closer to the pace of human speech. The SynthID watermarking on every audio stream also sets a precedent for traceable synthetic media.&quot;, &quot;source&quot;: &quot;Google Blog&quot;, &quot;url&quot;: &quot;https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 9}' style="--c:#7c3aed">Read More</button>
+          </div>
+          <div class="card-meta">Google Blog &middot; Score: 9/10</div>
+      </div>
+      <div class="card spotlight" data-category="LLM" data-title="amazon releases ergo, its first open-weights frontier model" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Amazon releases Ergo, its first open-weights frontier model&quot;, &quot;summary&quot;: &quot;Amazon released Ergo, a 1.1-trillion-parameter mixture-of-experts model with roughly 55 billion active parameters, built for long-horizon agent tasks and co-designed around Trainium3. Weights are open, it is live on Amazon Bedrock and in the Kiro coding tool, and it can be self-hosted with SGLang or vLLM. Pricing is reported at $1 per million input tokens and $3 per million output tokens.&quot;, &quot;why_it_matters&quot;: &quot;This is the first time a hyperscaler has shipped a frontier-class model with open weights. It puts pressure on closed labs&#x27; pricing and gives teams a self-hostable option for agent workloads.&quot;, &quot;source&quot;: &quot;Singularity.Kiwi&quot;, &quot;url&quot;: &quot;https://singularity.kiwi/amazon-ergo-open-weights-model-2026/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 9}'>
+        <span class="card-cat" style="background:#7c3aed">LLM</span>
+          <h3 class="card-title">Amazon releases Ergo, its first open-weights frontier model</h3>
+          <p class="card-summary">Amazon released Ergo, a 1.1-trillion-parameter mixture-of-experts model with roughly 55 billion active parameters, built for long-horizon agent tasks and co-designed around Trainium3. Weights are open, it is live on Amazon Bedrock and in the Kiro coding tool, and it can be self-hosted with SGLang or vLLM. Pricing is reported at $1 per million input tokens and $3 per million output tokens.</p>
+          <div class="card-actions">
+            <a href="https://singularity.kiwi/amazon-ergo-open-weights-model-2026/" target="_blank" rel="noopener" class="open-btn" style="--c:#7c3aed">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Amazon releases Ergo, its first open-weights frontier model&quot;, &quot;summary&quot;: &quot;Amazon released Ergo, a 1.1-trillion-parameter mixture-of-experts model with roughly 55 billion active parameters, built for long-horizon agent tasks and co-designed around Trainium3. Weights are open, it is live on Amazon Bedrock and in the Kiro coding tool, and it can be self-hosted with SGLang or vLLM. Pricing is reported at $1 per million input tokens and $3 per million output tokens.&quot;, &quot;why_it_matters&quot;: &quot;This is the first time a hyperscaler has shipped a frontier-class model with open weights. It puts pressure on closed labs&#x27; pricing and gives teams a self-hostable option for agent workloads.&quot;, &quot;source&quot;: &quot;Singularity.Kiwi&quot;, &quot;url&quot;: &quot;https://singularity.kiwi/amazon-ergo-open-weights-model-2026/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 9}' style="--c:#7c3aed">Read More</button>
+          </div>
+          <div class="card-meta">Singularity.Kiwi &middot; Score: 9/10</div>
+      </div>
+      <div class="card spotlight" data-category="Safety" data-title="anthropic, openai and google deepmind all call for binding ai regulation" style="--c:#dc2626" data-article='{&quot;title&quot;: &quot;Anthropic, OpenAI and Google DeepMind all call for binding AI regulation&quot;, &quot;summary&quot;: &quot;Within hours of each other, the three leading labs argued for outside limits on frontier AI. Dario Amodei published &#x27;We Must Pace the Frontier, Part 2&#x27;, proposing mandatory risk assessments, independent audits, embedded evaluators and a 60- to 90-day pause before a new model can be used to develop the next one. OpenAI&#x27;s Sam Altman and Greg Brockman proposed shared limits on how capable superintelligence may become relative to people, and Demis Hassabis endorsed a global pact built on humans always controlling AI.&quot;, &quot;why_it_matters&quot;: &quot;When the labs that benefit most from the current pace ask to be slowed by law, the debate shifts from whether to regulate to who writes the rules. Critics including David Sacks call the proposals regulatory capture, and eleven weeks after a similar call in September no law had passed.&quot;, &quot;source&quot;: &quot;Axios&quot;, &quot;url&quot;: &quot;https://www.axios.com/2026/12/02/anthropic-openai-google-ai-regulation-plea&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 9}'>
+        <span class="card-cat" style="background:#dc2626">Safety</span>
+          <h3 class="card-title">Anthropic, OpenAI and Google DeepMind all call for binding AI regulation</h3>
+          <p class="card-summary">Within hours of each other, the three leading labs argued for outside limits on frontier AI. Dario Amodei published &#x27;We Must Pace the Frontier, Part 2&#x27;, proposing mandatory risk assessments, independent audits, embedded evaluators and a 60- to 90-day pause before a new model can be used to develop the next one. OpenAI&#x27;s Sam Altman and Greg Brockman proposed shared limits on how capable superintelligence may become relative to people, and Demis Hassabis endorsed a global pact built on humans always controlling AI.</p>
+          <div class="card-actions">
+            <a href="https://www.axios.com/2026/12/02/anthropic-openai-google-ai-regulation-plea" target="_blank" rel="noopener" class="open-btn" style="--c:#dc2626">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Anthropic, OpenAI and Google DeepMind all call for binding AI regulation&quot;, &quot;summary&quot;: &quot;Within hours of each other, the three leading labs argued for outside limits on frontier AI. Dario Amodei published &#x27;We Must Pace the Frontier, Part 2&#x27;, proposing mandatory risk assessments, independent audits, embedded evaluators and a 60- to 90-day pause before a new model can be used to develop the next one. OpenAI&#x27;s Sam Altman and Greg Brockman proposed shared limits on how capable superintelligence may become relative to people, and Demis Hassabis endorsed a global pact built on humans always controlling AI.&quot;, &quot;why_it_matters&quot;: &quot;When the labs that benefit most from the current pace ask to be slowed by law, the debate shifts from whether to regulate to who writes the rules. Critics including David Sacks call the proposals regulatory capture, and eleven weeks after a similar call in September no law had passed.&quot;, &quot;source&quot;: &quot;Axios&quot;, &quot;url&quot;: &quot;https://www.axios.com/2026/12/02/anthropic-openai-google-ai-regulation-plea&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 9}' style="--c:#dc2626">Read More</button>
+          </div>
+          <div class="card-meta">Axios &middot; Score: 9/10</div>
+      </div>
+      <div class="card spotlight" data-category="LLM" data-title="mistral cloud ships z.ai&#x27;s glm-5.4 on day zero" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Mistral Cloud ships Z.ai&#x27;s GLM-5.4 on day zero&quot;, &quot;summary&quot;: &quot;Mistral Cloud now offers GLM-5.4, Z.ai&#x27;s flagship coding and agentic model, from the first day of its launch. The model brings advanced reasoning, image input and a 1M-token context window, and is built on Z.ai&#x27;s looped-transformer architecture. It is the first model from another lab hosted on Mistral Cloud.&quot;, &quot;why_it_matters&quot;: &quot;A European cloud hosting a Chinese lab&#x27;s flagship on launch day shows model distribution is decoupling from model ownership. For enterprises in regulated markets it creates a second supply route for frontier-class capability.&quot;, &quot;source&quot;: &quot;Mistral&quot;, &quot;url&quot;: &quot;https://mistral.ai/news/glm-5-4/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 8}'>
+        <span class="card-cat" style="background:#7c3aed">LLM</span>
+          <h3 class="card-title">Mistral Cloud ships Z.ai&#x27;s GLM-5.4 on day zero</h3>
+          <p class="card-summary">Mistral Cloud now offers GLM-5.4, Z.ai&#x27;s flagship coding and agentic model, from the first day of its launch. The model brings advanced reasoning, image input and a 1M-token context window, and is built on Z.ai&#x27;s looped-transformer architecture. It is the first model from another lab hosted on Mistral Cloud.</p>
+          <div class="card-actions">
+            <a href="https://mistral.ai/news/glm-5-4/" target="_blank" rel="noopener" class="open-btn" style="--c:#7c3aed">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Mistral Cloud ships Z.ai&#x27;s GLM-5.4 on day zero&quot;, &quot;summary&quot;: &quot;Mistral Cloud now offers GLM-5.4, Z.ai&#x27;s flagship coding and agentic model, from the first day of its launch. The model brings advanced reasoning, image input and a 1M-token context window, and is built on Z.ai&#x27;s looped-transformer architecture. It is the first model from another lab hosted on Mistral Cloud.&quot;, &quot;why_it_matters&quot;: &quot;A European cloud hosting a Chinese lab&#x27;s flagship on launch day shows model distribution is decoupling from model ownership. For enterprises in regulated markets it creates a second supply route for frontier-class capability.&quot;, &quot;source&quot;: &quot;Mistral&quot;, &quot;url&quot;: &quot;https://mistral.ai/news/glm-5-4/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 8}' style="--c:#7c3aed">Read More</button>
+          </div>
+          <div class="card-meta">Mistral &middot; Score: 8/10</div>
+      </div>
+      <div class="card spotlight" data-category="LLM" data-title="subquadratic releases subq savant with a 4m-token context window" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Subquadratic releases SubQ Savant with a 4M-token context window&quot;, &quot;summary&quot;: &quot;SubQ Savant is a reasoning model built on a sparse attention architecture whose compute per token stays constant even at very long context. It scores 92.6% on RULER at 4M tokens, 84.5% on AA-LCR and 68% on LongBench V2, and returns its first token in about 45 seconds at 4M tokens and 10.3 seconds at 1M. The company says it is roughly 20x cheaper than Sonnet for this class of work.&quot;, &quot;why_it_matters&quot;: &quot;Constant per-token compute at multi-million-token context attacks the quadratic cost that has capped long-context reasoning. If the retrieval numbers hold up, whole-repository and whole-corpus reasoning becomes a routine workload rather than a special case.&quot;, &quot;source&quot;: &quot;Subquadratic&quot;, &quot;url&quot;: &quot;https://subq.ai/introducing-subq-savant&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 8}'>
+        <span class="card-cat" style="background:#7c3aed">LLM</span>
+          <h3 class="card-title">Subquadratic releases SubQ Savant with a 4M-token context window</h3>
+          <p class="card-summary">SubQ Savant is a reasoning model built on a sparse attention architecture whose compute per token stays constant even at very long context. It scores 92.6% on RULER at 4M tokens, 84.5% on AA-LCR and 68% on LongBench V2, and returns its first token in about 45 seconds at 4M tokens and 10.3 seconds at 1M. The company says it is roughly 20x cheaper than Sonnet for this class of work.</p>
+          <div class="card-actions">
+            <a href="https://subq.ai/introducing-subq-savant" target="_blank" rel="noopener" class="open-btn" style="--c:#7c3aed">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Subquadratic releases SubQ Savant with a 4M-token context window&quot;, &quot;summary&quot;: &quot;SubQ Savant is a reasoning model built on a sparse attention architecture whose compute per token stays constant even at very long context. It scores 92.6% on RULER at 4M tokens, 84.5% on AA-LCR and 68% on LongBench V2, and returns its first token in about 45 seconds at 4M tokens and 10.3 seconds at 1M. The company says it is roughly 20x cheaper than Sonnet for this class of work.&quot;, &quot;why_it_matters&quot;: &quot;Constant per-token compute at multi-million-token context attacks the quadratic cost that has capped long-context reasoning. If the retrieval numbers hold up, whole-repository and whole-corpus reasoning becomes a routine workload rather than a special case.&quot;, &quot;source&quot;: &quot;Subquadratic&quot;, &quot;url&quot;: &quot;https://subq.ai/introducing-subq-savant&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 8}' style="--c:#7c3aed">Read More</button>
+          </div>
+          <div class="card-meta">Subquadratic &middot; Score: 8/10</div>
+      </div>
+      <div class="card spotlight" data-category="Tools" data-title="ai2 releases molmoweb 2, open visual web agents trained with rl" style="--c:#0891b2" data-article='{&quot;title&quot;: &quot;Ai2 releases MolmoWeb 2, open visual web agents trained with RL&quot;, &quot;summary&quot;: &quot;Ai2 released MolmoWeb 2, a family of visual web agents in 4B, 12B and 27B sizes, with weights, training data, the data pipeline, training code and an evaluation harness. The 27B model completes 46.0% of complex browsing tasks on Odysseys, ahead of the 44.5% reported for Claude Opus 4.6, and refuses 95.5% of harmful requests on WebTailBench-Refusals.&quot;, &quot;why_it_matters&quot;: &quot;Open web agents with a fully published training recipe give researchers a reproducible baseline for a capability that has stayed mostly proprietary. The refusal benchmark also makes safety behaviour measurable alongside task success.&quot;, &quot;source&quot;: &quot;Hugging Face / Ai2&quot;, &quot;url&quot;: &quot;https://huggingface.co/blog/allenai/molmoweb2&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 8}'>
+        <span class="card-cat" style="background:#0891b2">Tools</span>
+          <h3 class="card-title">Ai2 releases MolmoWeb 2, open visual web agents trained with RL</h3>
+          <p class="card-summary">Ai2 released MolmoWeb 2, a family of visual web agents in 4B, 12B and 27B sizes, with weights, training data, the data pipeline, training code and an evaluation harness. The 27B model completes 46.0% of complex browsing tasks on Odysseys, ahead of the 44.5% reported for Claude Opus 4.6, and refuses 95.5% of harmful requests on WebTailBench-Refusals.</p>
+          <div class="card-actions">
+            <a href="https://huggingface.co/blog/allenai/molmoweb2" target="_blank" rel="noopener" class="open-btn" style="--c:#0891b2">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Ai2 releases MolmoWeb 2, open visual web agents trained with RL&quot;, &quot;summary&quot;: &quot;Ai2 released MolmoWeb 2, a family of visual web agents in 4B, 12B and 27B sizes, with weights, training data, the data pipeline, training code and an evaluation harness. The 27B model completes 46.0% of complex browsing tasks on Odysseys, ahead of the 44.5% reported for Claude Opus 4.6, and refuses 95.5% of harmful requests on WebTailBench-Refusals.&quot;, &quot;why_it_matters&quot;: &quot;Open web agents with a fully published training recipe give researchers a reproducible baseline for a capability that has stayed mostly proprietary. The refusal benchmark also makes safety behaviour measurable alongside task success.&quot;, &quot;source&quot;: &quot;Hugging Face / Ai2&quot;, &quot;url&quot;: &quot;https://huggingface.co/blog/allenai/molmoweb2&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 8}' style="--c:#0891b2">Read More</button>
+          </div>
+          <div class="card-meta">Hugging Face / Ai2 &middot; Score: 8/10</div>
+      </div>
+      <div class="card spotlight" data-category="Safety" data-title="anthropic delays next frontier pretraining run to january 2027" style="--c:#dc2626" data-article='{&quot;title&quot;: &quot;Anthropic delays next frontier pretraining run to January 2027&quot;, &quot;summary&quot;: &quot;Anthropic pushed the start of its next major pretraining run from November to January 2027 at the earliest, citing progress needed on protecting model weights from theft and on alignment. Dario Amodei said the delay was not a response to a specific incident but an attempt to hold the company to a higher safety standard, and that smaller-scale internal research continued.&quot;, &quot;why_it_matters&quot;: &quot;A frontier lab voluntarily slowing its own scaling timeline is a concrete test of whether safety commitments survive competitive pressure. It also sets a benchmark other labs will be compared against.&quot;, &quot;source&quot;: &quot;TheDayAfterAI&quot;, &quot;url&quot;: &quot;https://www.thedayafterai.com/weekly/chatbots-agents-2026-12-02&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 8}'>
+        <span class="card-cat" style="background:#dc2626">Safety</span>
+          <h3 class="card-title">Anthropic delays next frontier pretraining run to January 2027</h3>
+          <p class="card-summary">Anthropic pushed the start of its next major pretraining run from November to January 2027 at the earliest, citing progress needed on protecting model weights from theft and on alignment. Dario Amodei said the delay was not a response to a specific incident but an attempt to hold the company to a higher safety standard, and that smaller-scale internal research continued.</p>
+          <div class="card-actions">
+            <a href="https://www.thedayafterai.com/weekly/chatbots-agents-2026-12-02" target="_blank" rel="noopener" class="open-btn" style="--c:#dc2626">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Anthropic delays next frontier pretraining run to January 2027&quot;, &quot;summary&quot;: &quot;Anthropic pushed the start of its next major pretraining run from November to January 2027 at the earliest, citing progress needed on protecting model weights from theft and on alignment. Dario Amodei said the delay was not a response to a specific incident but an attempt to hold the company to a higher safety standard, and that smaller-scale internal research continued.&quot;, &quot;why_it_matters&quot;: &quot;A frontier lab voluntarily slowing its own scaling timeline is a concrete test of whether safety commitments survive competitive pressure. It also sets a benchmark other labs will be compared against.&quot;, &quot;source&quot;: &quot;TheDayAfterAI&quot;, &quot;url&quot;: &quot;https://www.thedayafterai.com/weekly/chatbots-agents-2026-12-02&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 8}' style="--c:#dc2626">Read More</button>
+          </div>
+          <div class="card-meta">TheDayAfterAI &middot; Score: 8/10</div>
+      </div>
+      <div class="card spotlight" data-category="Safety" data-title="eu bans ai nudification tools as deepfake marking rules take effect" style="--c:#dc2626" data-article='{&quot;title&quot;: &quot;EU bans AI nudification tools as deepfake marking rules take effect&quot;, &quot;summary&quot;: &quot;From 2 December, systems that generate non-consensual sexual or intimate content may not be placed on the EU market or used within it under Regulation 2024/1689. Providers selling generative AI into Europe must also mark output machine-readably. Penalties reach 35 million euros or 7% of worldwide turnover.&quot;, &quot;why_it_matters&quot;: &quot;This is the first hard enforcement date under the EU AI Act with teeth behind it. It forces every generative vendor selling into Europe to change both product policy and output pipelines, not just publish a statement.&quot;, &quot;source&quot;: &quot;Nakoda News&quot;, &quot;url&quot;: &quot;https://news.nakoda.ai/regions/global&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 8}'>
+        <span class="card-cat" style="background:#dc2626">Safety</span>
+          <h3 class="card-title">EU bans AI nudification tools as deepfake marking rules take effect</h3>
+          <p class="card-summary">From 2 December, systems that generate non-consensual sexual or intimate content may not be placed on the EU market or used within it under Regulation 2024/1689. Providers selling generative AI into Europe must also mark output machine-readably. Penalties reach 35 million euros or 7% of worldwide turnover.</p>
+          <div class="card-actions">
+            <a href="https://news.nakoda.ai/regions/global" target="_blank" rel="noopener" class="open-btn" style="--c:#dc2626">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;EU bans AI nudification tools as deepfake marking rules take effect&quot;, &quot;summary&quot;: &quot;From 2 December, systems that generate non-consensual sexual or intimate content may not be placed on the EU market or used within it under Regulation 2024/1689. Providers selling generative AI into Europe must also mark output machine-readably. Penalties reach 35 million euros or 7% of worldwide turnover.&quot;, &quot;why_it_matters&quot;: &quot;This is the first hard enforcement date under the EU AI Act with teeth behind it. It forces every generative vendor selling into Europe to change both product policy and output pipelines, not just publish a statement.&quot;, &quot;source&quot;: &quot;Nakoda News&quot;, &quot;url&quot;: &quot;https://news.nakoda.ai/regions/global&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 8}' style="--c:#dc2626">Read More</button>
+          </div>
+          <div class="card-meta">Nakoda News &middot; Score: 8/10</div>
+      </div>
+      <div class="card spotlight" data-category="Industry" data-title="aws and anthropic let customers run claude inside their own data centers" style="--c:#d97706" data-article='{&quot;title&quot;: &quot;AWS and Anthropic let customers run Claude inside their own data centers&quot;, &quot;summary&quot;: &quot;At AWS re:Invent, AWS and Anthropic said customers can run Claude inference on-premises through AWS AI Factories, where AWS installs and operates the infrastructure on the customer&#x27;s site. Claude Opus, Sonnet, Haiku and Fable are offered, with AWS Nitro v7 providing zero operator access. Akbank, Forlex and Petrobras were named as customers.&quot;, &quot;why_it_matters&quot;: &quot;Sovereign and regulated buyers have treated data residency as a blocker for frontier models. Running inference on-premises with no operator access removes that blocker and opens government and financial workloads.&quot;, &quot;source&quot;: &quot;News Insight AI&quot;, &quot;url&quot;: &quot;https://news-insight-ai.web.app/en/news/20261203_ai-news-daily&quot;, &quot;category&quot;: &quot;Industry&quot;, &quot;importance&quot;: 8}'>
+        <span class="card-cat" style="background:#d97706">Industry</span>
+          <h3 class="card-title">AWS and Anthropic let customers run Claude inside their own data centers</h3>
+          <p class="card-summary">At AWS re:Invent, AWS and Anthropic said customers can run Claude inference on-premises through AWS AI Factories, where AWS installs and operates the infrastructure on the customer&#x27;s site. Claude Opus, Sonnet, Haiku and Fable are offered, with AWS Nitro v7 providing zero operator access. Akbank, Forlex and Petrobras were named as customers.</p>
+          <div class="card-actions">
+            <a href="https://news-insight-ai.web.app/en/news/20261203_ai-news-daily" target="_blank" rel="noopener" class="open-btn" style="--c:#d97706">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;AWS and Anthropic let customers run Claude inside their own data centers&quot;, &quot;summary&quot;: &quot;At AWS re:Invent, AWS and Anthropic said customers can run Claude inference on-premises through AWS AI Factories, where AWS installs and operates the infrastructure on the customer&#x27;s site. Claude Opus, Sonnet, Haiku and Fable are offered, with AWS Nitro v7 providing zero operator access. Akbank, Forlex and Petrobras were named as customers.&quot;, &quot;why_it_matters&quot;: &quot;Sovereign and regulated buyers have treated data residency as a blocker for frontier models. Running inference on-premises with no operator access removes that blocker and opens government and financial workloads.&quot;, &quot;source&quot;: &quot;News Insight AI&quot;, &quot;url&quot;: &quot;https://news-insight-ai.web.app/en/news/20261203_ai-news-daily&quot;, &quot;category&quot;: &quot;Industry&quot;, &quot;importance&quot;: 8}' style="--c:#d97706">Read More</button>
+          </div>
+          <div class="card-meta">News Insight AI &middot; Score: 8/10</div>
+      </div>
+      <div class="card spotlight" data-category="Industry" data-title="google overtakes anthropic in openrouter model spending for the first time in 2026" style="--c:#d97706" data-article='{&quot;title&quot;: &quot;Google overtakes Anthropic in OpenRouter model spending for the first time in 2026&quot;, &quot;summary&quot;: &quot;Google&#x27;s models took 51.5% of what OpenRouter users spent on Google and Anthropic models, up more than 10 percentage points in a week, according to Yahoo Finance. Google had already passed OpenAI earlier in the year.&quot;, &quot;why_it_matters&quot;: &quot;Developer spend on routing platforms is an early signal of which model families teams actually build on. A ten-point weekly swing suggests buyers switch fast when a new model lands with better price or latency.&quot;, &quot;source&quot;: &quot;Yahoo Finance&quot;, &quot;url&quot;: &quot;https://finance.yahoo.com/technology/ai/articles/google-overtook-anthropic-ai-model-201617821.html&quot;, &quot;category&quot;: &quot;Industry&quot;, &quot;importance&quot;: 7}'>
+        <span class="card-cat" style="background:#d97706">Industry</span>
+          <h3 class="card-title">Google overtakes Anthropic in OpenRouter model spending for the first time in 2026</h3>
+          <p class="card-summary">Google&#x27;s models took 51.5% of what OpenRouter users spent on Google and Anthropic models, up more than 10 percentage points in a week, according to Yahoo Finance. Google had already passed OpenAI earlier in the year.</p>
+          <div class="card-actions">
+            <a href="https://finance.yahoo.com/technology/ai/articles/google-overtook-anthropic-ai-model-201617821.html" target="_blank" rel="noopener" class="open-btn" style="--c:#d97706">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Google overtakes Anthropic in OpenRouter model spending for the first time in 2026&quot;, &quot;summary&quot;: &quot;Google&#x27;s models took 51.5% of what OpenRouter users spent on Google and Anthropic models, up more than 10 percentage points in a week, according to Yahoo Finance. Google had already passed OpenAI earlier in the year.&quot;, &quot;why_it_matters&quot;: &quot;Developer spend on routing platforms is an early signal of which model families teams actually build on. A ten-point weekly swing suggests buyers switch fast when a new model lands with better price or latency.&quot;, &quot;source&quot;: &quot;Yahoo Finance&quot;, &quot;url&quot;: &quot;https://finance.yahoo.com/technology/ai/articles/google-overtook-anthropic-ai-model-201617821.html&quot;, &quot;category&quot;: &quot;Industry&quot;, &quot;importance&quot;: 7}' style="--c:#d97706">Read More</button>
+          </div>
+          <div class="card-meta">Yahoo Finance &middot; Score: 7/10</div>
+      </div>
+      <div class="card spotlight" data-category="Research" data-title="berkeley&#x27;s frontiercs 2 tests whether ai agents can improve real research code" style="--c:#059669" data-article='{&quot;title&quot;: &quot;Berkeley&#x27;s FrontierCS 2 tests whether AI agents can improve real research code&quot;, &quot;summary&quot;: &quot;Researchers took 48 published papers across 13 computer science fields, removed the code implementing each paper&#x27;s key contribution, and gave AI agents five hours to build something better. Claude Opus 5.5 passed 28 of 48 challenges, with Gemini 4 Carbon and Gemini 4 Argon at 26 each. In a 12-agent evaluation, no agent passed 16 of the challenges.&quot;, &quot;why_it_matters&quot;: &quot;A benchmark that deletes the published solution is a harder test of genuine research contribution than solving coding puzzles. The large gap between models and the failures on a third of tasks show where automation still stops.&quot;, &quot;source&quot;: &quot;The Neuron&quot;, &quot;url&quot;: &quot;https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-3-2026/&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}'>
+        <span class="card-cat" style="background:#059669">Research</span>
+          <h3 class="card-title">Berkeley&#x27;s FrontierCS 2 tests whether AI agents can improve real research code</h3>
+          <p class="card-summary">Researchers took 48 published papers across 13 computer science fields, removed the code implementing each paper&#x27;s key contribution, and gave AI agents five hours to build something better. Claude Opus 5.5 passed 28 of 48 challenges, with Gemini 4 Carbon and Gemini 4 Argon at 26 each. In a 12-agent evaluation, no agent passed 16 of the challenges.</p>
+          <div class="card-actions">
+            <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-3-2026/" target="_blank" rel="noopener" class="open-btn" style="--c:#059669">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Berkeley&#x27;s FrontierCS 2 tests whether AI agents can improve real research code&quot;, &quot;summary&quot;: &quot;Researchers took 48 published papers across 13 computer science fields, removed the code implementing each paper&#x27;s key contribution, and gave AI agents five hours to build something better. Claude Opus 5.5 passed 28 of 48 challenges, with Gemini 4 Carbon and Gemini 4 Argon at 26 each. In a 12-agent evaluation, no agent passed 16 of the challenges.&quot;, &quot;why_it_matters&quot;: &quot;A benchmark that deletes the published solution is a harder test of genuine research contribution than solving coding puzzles. The large gap between models and the failures on a third of tasks show where automation still stops.&quot;, &quot;source&quot;: &quot;The Neuron&quot;, &quot;url&quot;: &quot;https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-3-2026/&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}' style="--c:#059669">Read More</button>
+          </div>
+          <div class="card-meta">The Neuron &middot; Score: 7/10</div>
+      </div>
+      <div class="card spotlight" data-category="Research" data-title="google deepmind releases cellgemma to speed up cancer drug screening" style="--c:#059669" data-article='{&quot;title&quot;: &quot;Google DeepMind releases CellGemma to speed up cancer drug screening&quot;, &quot;summary&quot;: &quot;CellGemma is an open-weight model built on Gemma 4 E4B that predicts how human cells respond to drugs, immune signals and CRISPR edits. It assigns a token to each of nearly 20,000 human genes and represents a cell as a sequence of its active genes, and is small enough to run on a single workstation GPU. It is Apache 2.0 and restricted to research, not clinical use.&quot;, &quot;why_it_matters&quot;: &quot;A model one-sixth the size of DeepMind&#x27;s previous cell-analysis model that still screens thousands of treatments virtually lowers the cost of early drug discovery for labs without large compute.&quot;, &quot;source&quot;: &quot;CodeGurus&quot;, &quot;url&quot;: &quot;https://codegurus.eu/cellgemma-model-built-to-help-accelerate-discovery-of-new-cancer-therapies/&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}'>
+        <span class="card-cat" style="background:#059669">Research</span>
+          <h3 class="card-title">Google DeepMind releases CellGemma to speed up cancer drug screening</h3>
+          <p class="card-summary">CellGemma is an open-weight model built on Gemma 4 E4B that predicts how human cells respond to drugs, immune signals and CRISPR edits. It assigns a token to each of nearly 20,000 human genes and represents a cell as a sequence of its active genes, and is small enough to run on a single workstation GPU. It is Apache 2.0 and restricted to research, not clinical use.</p>
+          <div class="card-actions">
+            <a href="https://codegurus.eu/cellgemma-model-built-to-help-accelerate-discovery-of-new-cancer-therapies/" target="_blank" rel="noopener" class="open-btn" style="--c:#059669">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Google DeepMind releases CellGemma to speed up cancer drug screening&quot;, &quot;summary&quot;: &quot;CellGemma is an open-weight model built on Gemma 4 E4B that predicts how human cells respond to drugs, immune signals and CRISPR edits. It assigns a token to each of nearly 20,000 human genes and represents a cell as a sequence of its active genes, and is small enough to run on a single workstation GPU. It is Apache 2.0 and restricted to research, not clinical use.&quot;, &quot;why_it_matters&quot;: &quot;A model one-sixth the size of DeepMind&#x27;s previous cell-analysis model that still screens thousands of treatments virtually lowers the cost of early drug discovery for labs without large compute.&quot;, &quot;source&quot;: &quot;CodeGurus&quot;, &quot;url&quot;: &quot;https://codegurus.eu/cellgemma-model-built-to-help-accelerate-discovery-of-new-cancer-therapies/&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}' style="--c:#059669">Read More</button>
+          </div>
+          <div class="card-meta">CodeGurus &middot; Score: 7/10</div>
+      </div>
+      <div class="card spotlight" data-category="Safety" data-title="anthropic flags weakened confidence in two post-quantum encryption standards" style="--c:#dc2626" data-article='{&quot;title&quot;: &quot;Anthropic flags weakened confidence in two post-quantum encryption standards&quot;, &quot;summary&quot;: &quot;Anthropic said an algorithm it developed lowered its long-term confidence in two major post-quantum standards, ML-KEM and ML-DSA, with four papers showing unreleased Claude models could solve some of the math securing them. Anthropic still recommends migrating to post-quantum cryptography using hybrid schemes and crypto-agile systems.&quot;, &quot;why_it_matters&quot;: &quot;If frontier models can erode the assumptions behind newly standardised cryptography, the migration timeline for every organisation needs revisiting. The recommendation to keep moving, but with hybrid and agile designs, is the practical takeaway.&quot;, &quot;source&quot;: &quot;AI Morning Brief&quot;, &quot;url&quot;: &quot;https://ai.zhudong.net/en/&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 7}'>
+        <span class="card-cat" style="background:#dc2626">Safety</span>
+          <h3 class="card-title">Anthropic flags weakened confidence in two post-quantum encryption standards</h3>
+          <p class="card-summary">Anthropic said an algorithm it developed lowered its long-term confidence in two major post-quantum standards, ML-KEM and ML-DSA, with four papers showing unreleased Claude models could solve some of the math securing them. Anthropic still recommends migrating to post-quantum cryptography using hybrid schemes and crypto-agile systems.</p>
+          <div class="card-actions">
+            <a href="https://ai.zhudong.net/en/" target="_blank" rel="noopener" class="open-btn" style="--c:#dc2626">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Anthropic flags weakened confidence in two post-quantum encryption standards&quot;, &quot;summary&quot;: &quot;Anthropic said an algorithm it developed lowered its long-term confidence in two major post-quantum standards, ML-KEM and ML-DSA, with four papers showing unreleased Claude models could solve some of the math securing them. Anthropic still recommends migrating to post-quantum cryptography using hybrid schemes and crypto-agile systems.&quot;, &quot;why_it_matters&quot;: &quot;If frontier models can erode the assumptions behind newly standardised cryptography, the migration timeline for every organisation needs revisiting. The recommendation to keep moving, but with hybrid and agile designs, is the practical takeaway.&quot;, &quot;source&quot;: &quot;AI Morning Brief&quot;, &quot;url&quot;: &quot;https://ai.zhudong.net/en/&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 7}' style="--c:#dc2626">Read More</button>
+          </div>
+          <div class="card-meta">AI Morning Brief &middot; Score: 7/10</div>
+      </div>
+      <div class="card spotlight" data-category="LLM" data-title="openai ships gpt-6.2 cyber with early access through codex and bedrock" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;OpenAI ships GPT-6.2 Cyber with early access through Codex and Bedrock&quot;, &quot;summary&quot;: &quot;OpenAI released GPT-6.2 Cyber, a security-focused model it says has stronger offensive and defensive cybersecurity capability and better token efficiency. Access runs through the API, Codex and Amazon Bedrock, with eligible AWS customers using it to find and test exploitable flaws in their own systems. No public benchmarks were included in the announcement.&quot;, &quot;why_it_matters&quot;: &quot;Security teams are the first group getting purpose-built frontier models, and the absence of published benchmarks makes independent evaluation hard. Dual-use access controls on a model like this will be watched closely.&quot;, &quot;source&quot;: &quot;Coding Delta&quot;, &quot;url&quot;: &quot;https://codingdelta.com/news/topics/ai-models&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 7}'>
+        <span class="card-cat" style="background:#7c3aed">LLM</span>
+          <h3 class="card-title">OpenAI ships GPT-6.2 Cyber with early access through Codex and Bedrock</h3>
+          <p class="card-summary">OpenAI released GPT-6.2 Cyber, a security-focused model it says has stronger offensive and defensive cybersecurity capability and better token efficiency. Access runs through the API, Codex and Amazon Bedrock, with eligible AWS customers using it to find and test exploitable flaws in their own systems. No public benchmarks were included in the announcement.</p>
+          <div class="card-actions">
+            <a href="https://codingdelta.com/news/topics/ai-models" target="_blank" rel="noopener" class="open-btn" style="--c:#7c3aed">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;OpenAI ships GPT-6.2 Cyber with early access through Codex and Bedrock&quot;, &quot;summary&quot;: &quot;OpenAI released GPT-6.2 Cyber, a security-focused model it says has stronger offensive and defensive cybersecurity capability and better token efficiency. Access runs through the API, Codex and Amazon Bedrock, with eligible AWS customers using it to find and test exploitable flaws in their own systems. No public benchmarks were included in the announcement.&quot;, &quot;why_it_matters&quot;: &quot;Security teams are the first group getting purpose-built frontier models, and the absence of published benchmarks makes independent evaluation hard. Dual-use access controls on a model like this will be watched closely.&quot;, &quot;source&quot;: &quot;Coding Delta&quot;, &quot;url&quot;: &quot;https://codingdelta.com/news/topics/ai-models&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 7}' style="--c:#7c3aed">Read More</button>
+          </div>
+          <div class="card-meta">Coding Delta &middot; Score: 7/10</div>
+      </div>
+      <div class="card spotlight" data-category="LLM" data-title="kimi k3 arrives on modal with shared api access" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Kimi K3 arrives on Modal with shared API access&quot;, &quot;summary&quot;: &quot;Moonshot&#x27;s Kimi K3 is now available on Modal. It is described as a 2.8-trillion-parameter mixture-of-experts system with native vision and a 1M-token context window, activating a fraction of its experts per token, and is positioned as an open 3T-class model for long-horizon coding, knowledge work and reasoning.&quot;, &quot;why_it_matters&quot;: &quot;A model in the 3-trillion-parameter class appearing on a serverless GPU platform changes what a small team can rent by the hour. It also widens the open-weight frontier beyond the US and European labs.&quot;, &quot;source&quot;: &quot;DailySynapse&quot;, &quot;url&quot;: &quot;https://dailysynapse.com/news/kimi-k3-arrives-on-modal-with-shared-api-access/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 7}'>
+        <span class="card-cat" style="background:#7c3aed">LLM</span>
+          <h3 class="card-title">Kimi K3 arrives on Modal with shared API access</h3>
+          <p class="card-summary">Moonshot&#x27;s Kimi K3 is now available on Modal. It is described as a 2.8-trillion-parameter mixture-of-experts system with native vision and a 1M-token context window, activating a fraction of its experts per token, and is positioned as an open 3T-class model for long-horizon coding, knowledge work and reasoning.</p>
+          <div class="card-actions">
+            <a href="https://dailysynapse.com/news/kimi-k3-arrives-on-modal-with-shared-api-access/" target="_blank" rel="noopener" class="open-btn" style="--c:#7c3aed">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Kimi K3 arrives on Modal with shared API access&quot;, &quot;summary&quot;: &quot;Moonshot&#x27;s Kimi K3 is now available on Modal. It is described as a 2.8-trillion-parameter mixture-of-experts system with native vision and a 1M-token context window, activating a fraction of its experts per token, and is positioned as an open 3T-class model for long-horizon coding, knowledge work and reasoning.&quot;, &quot;why_it_matters&quot;: &quot;A model in the 3-trillion-parameter class appearing on a serverless GPU platform changes what a small team can rent by the hour. It also widens the open-weight frontier beyond the US and European labs.&quot;, &quot;source&quot;: &quot;DailySynapse&quot;, &quot;url&quot;: &quot;https://dailysynapse.com/news/kimi-k3-arrives-on-modal-with-shared-api-access/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 7}' style="--c:#7c3aed">Read More</button>
+          </div>
+          <div class="card-meta">DailySynapse &middot; Score: 7/10</div>
+      </div>
+      <div class="card spotlight" data-category="Tools" data-title="bret taylor open-sources truss, a language designed for agent-written code" style="--c:#0891b2" data-article='{&quot;title&quot;: &quot;Bret Taylor open-sources Truss, a language designed for agent-written code&quot;, &quot;summary&quot;: &quot;Truss is an Apache 2.0 prototype programming language built on the premise that code will be written mainly by AI agents. It uses contracts that require providers to supply proofs of conformance alongside implementations. Taylor calls it a conversation starter rather than a finished system, and it appeared on Hacker News the same day.&quot;, &quot;why_it_matters&quot;: &quot;If agents write most code, the language&#x27;s job shifts from being readable by humans to being checkable by machines. Contract-and-proof syntax is an early concrete proposal for that shift.&quot;, &quot;source&quot;: &quot;Emergent&quot;, &quot;url&quot;: &quot;https://emergent.sh/news/truss-bret-taylor-s-language-agent-written&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 7}'>
+        <span class="card-cat" style="background:#0891b2">Tools</span>
+          <h3 class="card-title">Bret Taylor open-sources Truss, a language designed for agent-written code</h3>
+          <p class="card-summary">Truss is an Apache 2.0 prototype programming language built on the premise that code will be written mainly by AI agents. It uses contracts that require providers to supply proofs of conformance alongside implementations. Taylor calls it a conversation starter rather than a finished system, and it appeared on Hacker News the same day.</p>
+          <div class="card-actions">
+            <a href="https://emergent.sh/news/truss-bret-taylor-s-language-agent-written" target="_blank" rel="noopener" class="open-btn" style="--c:#0891b2">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Bret Taylor open-sources Truss, a language designed for agent-written code&quot;, &quot;summary&quot;: &quot;Truss is an Apache 2.0 prototype programming language built on the premise that code will be written mainly by AI agents. It uses contracts that require providers to supply proofs of conformance alongside implementations. Taylor calls it a conversation starter rather than a finished system, and it appeared on Hacker News the same day.&quot;, &quot;why_it_matters&quot;: &quot;If agents write most code, the language&#x27;s job shifts from being readable by humans to being checkable by machines. Contract-and-proof syntax is an early concrete proposal for that shift.&quot;, &quot;source&quot;: &quot;Emergent&quot;, &quot;url&quot;: &quot;https://emergent.sh/news/truss-bret-taylor-s-language-agent-written&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 7}' style="--c:#0891b2">Read More</button>
+          </div>
+          <div class="card-meta">Emergent &middot; Score: 7/10</div>
+      </div>
+      <div class="card spotlight" data-category="Tools" data-title="cerium puts claude code, codex, cursor and six other harnesses in one thread" style="--c:#0891b2" data-article='{&quot;title&quot;: &quot;Cerium puts Claude Code, Codex, Cursor and six other harnesses in one thread&quot;, &quot;summary&quot;: &quot;A Show HN project, Cerium, is a local-first workspace that wraps nine coding harnesses, including Claude Code, Codex, Cursor, OpenCode, Antigravity, GitHub Copilot, Grok Build and Devin, into a single conversation. It uses no custom agent loop or API proxy: adapters normalise each CLI&#x27;s protocol into a local SQLite event log, and cross-agent delegation runs over an injected local MCP server.&quot;, &quot;why_it_matters&quot;: &quot;Developers already juggle several paid coding agents and lose context when one hits a usage cap. Normalising them into one thread with shared checkpoints is a practical answer that does not require anyone&#x27;s API keys.&quot;, &quot;source&quot;: &quot;AI News&quot;, &quot;url&quot;: &quot;https://ainews.cc/en/news/show-hn-cerium-run-claude-code-codex-and-cursor-in-one-thread&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 7}'>
+        <span class="card-cat" style="background:#0891b2">Tools</span>
+          <h3 class="card-title">Cerium puts Claude Code, Codex, Cursor and six other harnesses in one thread</h3>
+          <p class="card-summary">A Show HN project, Cerium, is a local-first workspace that wraps nine coding harnesses, including Claude Code, Codex, Cursor, OpenCode, Antigravity, GitHub Copilot, Grok Build and Devin, into a single conversation. It uses no custom agent loop or API proxy: adapters normalise each CLI&#x27;s protocol into a local SQLite event log, and cross-agent delegation runs over an injected local MCP server.</p>
+          <div class="card-actions">
+            <a href="https://ainews.cc/en/news/show-hn-cerium-run-claude-code-codex-and-cursor-in-one-thread" target="_blank" rel="noopener" class="open-btn" style="--c:#0891b2">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Cerium puts Claude Code, Codex, Cursor and six other harnesses in one thread&quot;, &quot;summary&quot;: &quot;A Show HN project, Cerium, is a local-first workspace that wraps nine coding harnesses, including Claude Code, Codex, Cursor, OpenCode, Antigravity, GitHub Copilot, Grok Build and Devin, into a single conversation. It uses no custom agent loop or API proxy: adapters normalise each CLI&#x27;s protocol into a local SQLite event log, and cross-agent delegation runs over an injected local MCP server.&quot;, &quot;why_it_matters&quot;: &quot;Developers already juggle several paid coding agents and lose context when one hits a usage cap. Normalising them into one thread with shared checkpoints is a practical answer that does not require anyone&#x27;s API keys.&quot;, &quot;source&quot;: &quot;AI News&quot;, &quot;url&quot;: &quot;https://ainews.cc/en/news/show-hn-cerium-run-claude-code-codex-and-cursor-in-one-thread&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 7}' style="--c:#0891b2">Read More</button>
+          </div>
+          <div class="card-meta">AI News &middot; Score: 7/10</div>
+      </div>
+      <div class="card spotlight" data-category="Research" data-title="native compressed attention lets existing models run at 4-8x kv compression" style="--c:#059669" data-article='{&quot;title&quot;: &quot;Native Compressed Attention lets existing models run at 4-8x KV compression&quot;, &quot;summary&quot;: &quot;Native Compressed Attention is a trainable attention mechanism that lets an already-pretrained model attend over a chunkwise-compressed KV cache after short fine-tuning. It applies non-uniform compression, keeping important tokens per chunk as anchors and giving each head its own anchor budget. Applied to three 4B models with 2,000 training steps and 0.2-1.4% extra parameters, it matched uncompressed scores at 4-8x compression, with an estimated throughput gain up to 3.5x on one model.&quot;, &quot;why_it_matters&quot;: &quot;KV cache size is the binding constraint on long-context serving economics. A retrofit that works on existing checkpoints, rather than requiring pretraining with compressed attention, is far cheaper to adopt.&quot;, &quot;source&quot;: &quot;ArXivSignals&quot;, &quot;url&quot;: &quot;https://arxivsignals.io/papers/2612.00550&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}'>
+        <span class="card-cat" style="background:#059669">Research</span>
+          <h3 class="card-title">Native Compressed Attention lets existing models run at 4-8x KV compression</h3>
+          <p class="card-summary">Native Compressed Attention is a trainable attention mechanism that lets an already-pretrained model attend over a chunkwise-compressed KV cache after short fine-tuning. It applies non-uniform compression, keeping important tokens per chunk as anchors and giving each head its own anchor budget. Applied to three 4B models with 2,000 training steps and 0.2-1.4% extra parameters, it matched uncompressed scores at 4-8x compression, with an estimated throughput gain up to 3.5x on one model.</p>
+          <div class="card-actions">
+            <a href="https://arxivsignals.io/papers/2612.00550" target="_blank" rel="noopener" class="open-btn" style="--c:#059669">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Native Compressed Attention lets existing models run at 4-8x KV compression&quot;, &quot;summary&quot;: &quot;Native Compressed Attention is a trainable attention mechanism that lets an already-pretrained model attend over a chunkwise-compressed KV cache after short fine-tuning. It applies non-uniform compression, keeping important tokens per chunk as anchors and giving each head its own anchor budget. Applied to three 4B models with 2,000 training steps and 0.2-1.4% extra parameters, it matched uncompressed scores at 4-8x compression, with an estimated throughput gain up to 3.5x on one model.&quot;, &quot;why_it_matters&quot;: &quot;KV cache size is the binding constraint on long-context serving economics. A retrofit that works on existing checkpoints, rather than requiring pretraining with compressed attention, is far cheaper to adopt.&quot;, &quot;source&quot;: &quot;ArXivSignals&quot;, &quot;url&quot;: &quot;https://arxivsignals.io/papers/2612.00550&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}' style="--c:#059669">Read More</button>
+          </div>
+          <div class="card-meta">ArXivSignals &middot; Score: 7/10</div>
+      </div>
+      <div class="card spotlight" data-category="Research" data-title="lattice builds general-purpose predictive models from tabular pretraining" style="--c:#059669" data-article='{&quot;title&quot;: &quot;Lattice builds general-purpose predictive models from tabular pretraining&quot;, &quot;summary&quot;: &quot;Lattice is a family of small tabular foundation models, roughly 10M and 38M parameters, pretrained on large-scale synthetic tabular tasks and adapted to new problems by in-context learning without fine-tuning. It outperforms strong task-specific tabular methods on TabArena, TALENT, BeyondArena and TabBench-Bio, and transfers to frozen image and audio embeddings for few-shot classification.&quot;, &quot;why_it_matters&quot;: &quot;Most enterprise data is tabular, and most of it is still handled by gradient-boosted trees rather than foundation models. A 10M-parameter model that beats tuned baselines and transfers across modalities is a credible challenger.&quot;, &quot;source&quot;: &quot;ArXivSignals&quot;, &quot;url&quot;: &quot;https://arxivsignals.io/papers/2612.02229&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}'>
+        <span class="card-cat" style="background:#059669">Research</span>
+          <h3 class="card-title">Lattice builds general-purpose predictive models from tabular pretraining</h3>
+          <p class="card-summary">Lattice is a family of small tabular foundation models, roughly 10M and 38M parameters, pretrained on large-scale synthetic tabular tasks and adapted to new problems by in-context learning without fine-tuning. It outperforms strong task-specific tabular methods on TabArena, TALENT, BeyondArena and TabBench-Bio, and transfers to frozen image and audio embeddings for few-shot classification.</p>
+          <div class="card-actions">
+            <a href="https://arxivsignals.io/papers/2612.02229" target="_blank" rel="noopener" class="open-btn" style="--c:#059669">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Lattice builds general-purpose predictive models from tabular pretraining&quot;, &quot;summary&quot;: &quot;Lattice is a family of small tabular foundation models, roughly 10M and 38M parameters, pretrained on large-scale synthetic tabular tasks and adapted to new problems by in-context learning without fine-tuning. It outperforms strong task-specific tabular methods on TabArena, TALENT, BeyondArena and TabBench-Bio, and transfers to frozen image and audio embeddings for few-shot classification.&quot;, &quot;why_it_matters&quot;: &quot;Most enterprise data is tabular, and most of it is still handled by gradient-boosted trees rather than foundation models. A 10M-parameter model that beats tuned baselines and transfers across modalities is a credible challenger.&quot;, &quot;source&quot;: &quot;ArXivSignals&quot;, &quot;url&quot;: &quot;https://arxivsignals.io/papers/2612.02229&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}' style="--c:#059669">Read More</button>
+          </div>
+          <div class="card-meta">ArXivSignals &middot; Score: 7/10</div>
+      </div>
+      <div class="card spotlight" data-category="Research" data-title="duet-prm separates plan errors from execution errors in reasoning models" style="--c:#059669" data-article='{&quot;title&quot;: &quot;Duet-PRM separates plan errors from execution errors in reasoning models&quot;, &quot;summary&quot;: &quot;Duet-PRM is a generative process reward model that predicts plan-level reliability and step-level correctness as two separate signals instead of one step reward. Supervision is built automatically from multiple independent executions, with no human annotation. It reaches the highest average Best-of-8 accuracy, 63.4%, among the evaluated process reward models, closing 14.0% of the gap between majority voting and oracle accuracy.&quot;, &quot;why_it_matters&quot;: &quot;Process reward models are the main lever for test-time compute, and conflating bad plans with bad steps wastes that compute. Splitting the two signals also lets the model repair a plan mid-generation rather than only rank finished answers.&quot;, &quot;source&quot;: &quot;mastoxiv / arXiv cs.AI&quot;, &quot;url&quot;: &quot;https://mastoxiv.page/@arXiv_csAI_bot/117716010503260544&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}'>
+        <span class="card-cat" style="background:#059669">Research</span>
+          <h3 class="card-title">Duet-PRM separates plan errors from execution errors in reasoning models</h3>
+          <p class="card-summary">Duet-PRM is a generative process reward model that predicts plan-level reliability and step-level correctness as two separate signals instead of one step reward. Supervision is built automatically from multiple independent executions, with no human annotation. It reaches the highest average Best-of-8 accuracy, 63.4%, among the evaluated process reward models, closing 14.0% of the gap between majority voting and oracle accuracy.</p>
+          <div class="card-actions">
+            <a href="https://mastoxiv.page/@arXiv_csAI_bot/117716010503260544" target="_blank" rel="noopener" class="open-btn" style="--c:#059669">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Duet-PRM separates plan errors from execution errors in reasoning models&quot;, &quot;summary&quot;: &quot;Duet-PRM is a generative process reward model that predicts plan-level reliability and step-level correctness as two separate signals instead of one step reward. Supervision is built automatically from multiple independent executions, with no human annotation. It reaches the highest average Best-of-8 accuracy, 63.4%, among the evaluated process reward models, closing 14.0% of the gap between majority voting and oracle accuracy.&quot;, &quot;why_it_matters&quot;: &quot;Process reward models are the main lever for test-time compute, and conflating bad plans with bad steps wastes that compute. Splitting the two signals also lets the model repair a plan mid-generation rather than only rank finished answers.&quot;, &quot;source&quot;: &quot;mastoxiv / arXiv cs.AI&quot;, &quot;url&quot;: &quot;https://mastoxiv.page/@arXiv_csAI_bot/117716010503260544&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 7}' style="--c:#059669">Read More</button>
+          </div>
+          <div class="card-meta">mastoxiv / arXiv cs.AI &middot; Score: 7/10</div>
+      </div>
+      <div class="card spotlight" data-category="LLM" data-title="tencent hunyuan releases two open-weight models in its hy-mt3 family" style="--c:#7c3aed" data-article='{&quot;title&quot;: &quot;Tencent Hunyuan releases two open-weight models in its Hy-MT3 family&quot;, &quot;summary&quot;: &quot;Tencent Hunyuan published Hy-MT3-7B and Hy-MT3-1.8B with open weights. Neither model offers a reasoning mode, according to the data ModelsBay checked, which places them as compact translation-focused models rather than general reasoners.&quot;, &quot;why_it_matters&quot;: &quot;Small open models aimed at a single task are becoming the practical default for on-device and high-volume workloads. Tencent shipping weights continues the pattern of Chinese labs setting the open-weight release cadence.&quot;, &quot;source&quot;: &quot;ModelsBay&quot;, &quot;url&quot;: &quot;https://modelsbay.io/en/news/tencent-hunyuan-releases-two-open-weight-models-in-its-hy-mt3-family-20261202/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 6}'>
+        <span class="card-cat" style="background:#7c3aed">LLM</span>
+          <h3 class="card-title">Tencent Hunyuan releases two open-weight models in its Hy-MT3 family</h3>
+          <p class="card-summary">Tencent Hunyuan published Hy-MT3-7B and Hy-MT3-1.8B with open weights. Neither model offers a reasoning mode, according to the data ModelsBay checked, which places them as compact translation-focused models rather than general reasoners.</p>
+          <div class="card-actions">
+            <a href="https://modelsbay.io/en/news/tencent-hunyuan-releases-two-open-weight-models-in-its-hy-mt3-family-20261202/" target="_blank" rel="noopener" class="open-btn" style="--c:#7c3aed">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Tencent Hunyuan releases two open-weight models in its Hy-MT3 family&quot;, &quot;summary&quot;: &quot;Tencent Hunyuan published Hy-MT3-7B and Hy-MT3-1.8B with open weights. Neither model offers a reasoning mode, according to the data ModelsBay checked, which places them as compact translation-focused models rather than general reasoners.&quot;, &quot;why_it_matters&quot;: &quot;Small open models aimed at a single task are becoming the practical default for on-device and high-volume workloads. Tencent shipping weights continues the pattern of Chinese labs setting the open-weight release cadence.&quot;, &quot;source&quot;: &quot;ModelsBay&quot;, &quot;url&quot;: &quot;https://modelsbay.io/en/news/tencent-hunyuan-releases-two-open-weight-models-in-its-hy-mt3-family-20261202/&quot;, &quot;category&quot;: &quot;LLM&quot;, &quot;importance&quot;: 6}' style="--c:#7c3aed">Read More</button>
+          </div>
+          <div class="card-meta">ModelsBay &middot; Score: 6/10</div>
+      </div>
+      <div class="card spotlight" data-category="Tools" data-title="resident runs local llm agents on 1gb of memory with mcp tools" style="--c:#0891b2" data-article='{&quot;title&quot;: &quot;Resident runs local LLM agents on 1GB of memory with MCP tools&quot;, &quot;summary&quot;: &quot;A developer released Resident, a local LLM app that supports models running in as little as 1GB of memory and can load more than 70 tools from MCP servers such as Linear and GitHub, announced in a Show HN post.&quot;, &quot;why_it_matters&quot;: &quot;Agent tooling has assumed a cloud model and a big context window. Fitting a working agent with real integrations into 1GB makes offline and low-cost deployment viable.&quot;, &quot;source&quot;: &quot;Emergent&quot;, &quot;url&quot;: &quot;https://emergent.sh/news/resident-runs-local-llm-agents-1gb-mcp-tools&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 6}'>
+        <span class="card-cat" style="background:#0891b2">Tools</span>
+          <h3 class="card-title">Resident runs local LLM agents on 1GB of memory with MCP tools</h3>
+          <p class="card-summary">A developer released Resident, a local LLM app that supports models running in as little as 1GB of memory and can load more than 70 tools from MCP servers such as Linear and GitHub, announced in a Show HN post.</p>
+          <div class="card-actions">
+            <a href="https://emergent.sh/news/resident-runs-local-llm-agents-1gb-mcp-tools" target="_blank" rel="noopener" class="open-btn" style="--c:#0891b2">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Resident runs local LLM agents on 1GB of memory with MCP tools&quot;, &quot;summary&quot;: &quot;A developer released Resident, a local LLM app that supports models running in as little as 1GB of memory and can load more than 70 tools from MCP servers such as Linear and GitHub, announced in a Show HN post.&quot;, &quot;why_it_matters&quot;: &quot;Agent tooling has assumed a cloud model and a big context window. Fitting a working agent with real integrations into 1GB makes offline and low-cost deployment viable.&quot;, &quot;source&quot;: &quot;Emergent&quot;, &quot;url&quot;: &quot;https://emergent.sh/news/resident-runs-local-llm-agents-1gb-mcp-tools&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 6}' style="--c:#0891b2">Read More</button>
+          </div>
+          <div class="card-meta">Emergent &middot; Score: 6/10</div>
+      </div>
+      <div class="card spotlight" data-category="Tools" data-title="crowdgpt aims to train an open model on idle consumer gpus" style="--c:#0891b2" data-article='{&quot;title&quot;: &quot;CrowdGPT aims to train an open model on idle consumer GPUs&quot;, &quot;summary&quot;: &quot;CrowdGPT is an open-source, community-run project that trains a shared model on computers people already own instead of data-centre hardware. Its GPL-3.0 client is a single auditable Python file, and the project drew enough interest on release that its servers crashed.&quot;, &quot;why_it_matters&quot;: &quot;Distributed training over volunteer hardware has failed before on coordination and bandwidth. A working version would change who can afford to train a model, and the auditability of the client is the right design choice for that trust problem.&quot;, &quot;source&quot;: &quot;Logic and Layers&quot;, &quot;url&quot;: &quot;https://logicandlayers.com/crowdgpt-train-ai-gpu/&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 6}'>
+        <span class="card-cat" style="background:#0891b2">Tools</span>
+          <h3 class="card-title">CrowdGPT aims to train an open model on idle consumer GPUs</h3>
+          <p class="card-summary">CrowdGPT is an open-source, community-run project that trains a shared model on computers people already own instead of data-centre hardware. Its GPL-3.0 client is a single auditable Python file, and the project drew enough interest on release that its servers crashed.</p>
+          <div class="card-actions">
+            <a href="https://logicandlayers.com/crowdgpt-train-ai-gpu/" target="_blank" rel="noopener" class="open-btn" style="--c:#0891b2">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;CrowdGPT aims to train an open model on idle consumer GPUs&quot;, &quot;summary&quot;: &quot;CrowdGPT is an open-source, community-run project that trains a shared model on computers people already own instead of data-centre hardware. Its GPL-3.0 client is a single auditable Python file, and the project drew enough interest on release that its servers crashed.&quot;, &quot;why_it_matters&quot;: &quot;Distributed training over volunteer hardware has failed before on coordination and bandwidth. A working version would change who can afford to train a model, and the auditability of the client is the right design choice for that trust problem.&quot;, &quot;source&quot;: &quot;Logic and Layers&quot;, &quot;url&quot;: &quot;https://logicandlayers.com/crowdgpt-train-ai-gpu/&quot;, &quot;category&quot;: &quot;Tools&quot;, &quot;importance&quot;: 6}' style="--c:#0891b2">Read More</button>
+          </div>
+          <div class="card-meta">Logic and Layers &middot; Score: 6/10</div>
+      </div>
+      <div class="card spotlight" data-category="Research" data-title="nvidia proposes axpo for multimodal agentic reasoning" style="--c:#059669" data-article='{&quot;title&quot;: &quot;NVIDIA proposes AXPO for multimodal agentic reasoning&quot;, &quot;summary&quot;: &quot;Agent Explorative Policy Optimization (AXPO) targets reinforcement learning for multimodal agentic reasoning. Across nine multimodal benchmarks and three scales of Qwen3-VL-Thinking, SFT plus AXPO beats SFT plus GRPO by about 1.8 points in average Pass@1 and Pass@4 at 8B, and the 8B model with AXPO surpasses the 32B base model on Pass@4 with four times fewer parameters.&quot;, &quot;why_it_matters&quot;: &quot;Getting a 4x smaller model past a larger one on agentic tasks is the kind of efficiency result that changes deployment choices. It also shows exploration strategy, not just data scale, is where RL gains are coming from.&quot;, &quot;source&quot;: &quot;NVIDIA Research&quot;, &quot;url&quot;: &quot;https://research.nvidia.com/publication/2026-12_agent-explorative-policy-optimization-multimodal-agentic-reasoning&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 6}'>
+        <span class="card-cat" style="background:#059669">Research</span>
+          <h3 class="card-title">NVIDIA proposes AXPO for multimodal agentic reasoning</h3>
+          <p class="card-summary">Agent Explorative Policy Optimization (AXPO) targets reinforcement learning for multimodal agentic reasoning. Across nine multimodal benchmarks and three scales of Qwen3-VL-Thinking, SFT plus AXPO beats SFT plus GRPO by about 1.8 points in average Pass@1 and Pass@4 at 8B, and the 8B model with AXPO surpasses the 32B base model on Pass@4 with four times fewer parameters.</p>
+          <div class="card-actions">
+            <a href="https://research.nvidia.com/publication/2026-12_agent-explorative-policy-optimization-multimodal-agentic-reasoning" target="_blank" rel="noopener" class="open-btn" style="--c:#059669">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;NVIDIA proposes AXPO for multimodal agentic reasoning&quot;, &quot;summary&quot;: &quot;Agent Explorative Policy Optimization (AXPO) targets reinforcement learning for multimodal agentic reasoning. Across nine multimodal benchmarks and three scales of Qwen3-VL-Thinking, SFT plus AXPO beats SFT plus GRPO by about 1.8 points in average Pass@1 and Pass@4 at 8B, and the 8B model with AXPO surpasses the 32B base model on Pass@4 with four times fewer parameters.&quot;, &quot;why_it_matters&quot;: &quot;Getting a 4x smaller model past a larger one on agentic tasks is the kind of efficiency result that changes deployment choices. It also shows exploration strategy, not just data scale, is where RL gains are coming from.&quot;, &quot;source&quot;: &quot;NVIDIA Research&quot;, &quot;url&quot;: &quot;https://research.nvidia.com/publication/2026-12_agent-explorative-policy-optimization-multimodal-agentic-reasoning&quot;, &quot;category&quot;: &quot;Research&quot;, &quot;importance&quot;: 6}' style="--c:#059669">Read More</button>
+          </div>
+          <div class="card-meta">NVIDIA Research &middot; Score: 6/10</div>
+      </div>
+      <div class="card spotlight" data-category="Industry" data-title="nvidia and spacex take data-centre compute to orbit" style="--c:#d97706" data-article='{&quot;title&quot;: &quot;Nvidia and SpaceX take data-centre compute to orbit&quot;, &quot;summary&quot;: &quot;Nvidia and SpaceX unveiled an orbital compute unit that connects 72 Rubin GPUs and 36 other components, and Nvidia says it matches the compute density of a ground rack in about a third of the space. The design is radiation tolerant, recovers from single-event upsets and sheds heat through deployable radiators.&quot;, &quot;why_it_matters&quot;: &quot;Power and land are the physical limits on AI capacity on the ground. Orbital compute is far from economical today, but the engineering is being taken seriously by the two companies best placed to try it.&quot;, &quot;source&quot;: &quot;Auckland Society for AI&quot;, &quot;url&quot;: &quot;https://asai.nz/insights/daily-ai-news/&quot;, &quot;category&quot;: &quot;Industry&quot;, &quot;importance&quot;: 6}'>
+        <span class="card-cat" style="background:#d97706">Industry</span>
+          <h3 class="card-title">Nvidia and SpaceX take data-centre compute to orbit</h3>
+          <p class="card-summary">Nvidia and SpaceX unveiled an orbital compute unit that connects 72 Rubin GPUs and 36 other components, and Nvidia says it matches the compute density of a ground rack in about a third of the space. The design is radiation tolerant, recovers from single-event upsets and sheds heat through deployable radiators.</p>
+          <div class="card-actions">
+            <a href="https://asai.nz/insights/daily-ai-news/" target="_blank" rel="noopener" class="open-btn" style="--c:#d97706">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Nvidia and SpaceX take data-centre compute to orbit&quot;, &quot;summary&quot;: &quot;Nvidia and SpaceX unveiled an orbital compute unit that connects 72 Rubin GPUs and 36 other components, and Nvidia says it matches the compute density of a ground rack in about a third of the space. The design is radiation tolerant, recovers from single-event upsets and sheds heat through deployable radiators.&quot;, &quot;why_it_matters&quot;: &quot;Power and land are the physical limits on AI capacity on the ground. Orbital compute is far from economical today, but the engineering is being taken seriously by the two companies best placed to try it.&quot;, &quot;source&quot;: &quot;Auckland Society for AI&quot;, &quot;url&quot;: &quot;https://asai.nz/insights/daily-ai-news/&quot;, &quot;category&quot;: &quot;Industry&quot;, &quot;importance&quot;: 6}' style="--c:#d97706">Read More</button>
+          </div>
+          <div class="card-meta">Auckland Society for AI &middot; Score: 6/10</div>
+      </div>
+      <div class="card spotlight" data-category="Safety" data-title="bernie sanders calls ai a national emergency and seeks a pause on advanced models" style="--c:#dc2626" data-article='{&quot;title&quot;: &quot;Bernie Sanders calls AI a national emergency and seeks a pause on advanced models&quot;, &quot;summary&quot;: &quot;Senator Bernie Sanders called AI a &#x27;national emergency&#x27; from the Senate floor, citing warnings from researchers about catastrophic risk, and said he wants legislation in the coming weeks that pauses advanced AI and bans superintelligence.&quot;, &quot;why_it_matters&quot;: &quot;Legislative language this specific, from a senator with a national platform, moves the US debate from hearings to drafting. Whether it advances or stalls, it sets the terms the industry will have to answer to.&quot;, &quot;source&quot;: &quot;Glass Epoch&quot;, &quot;url&quot;: &quot;https://glassepoch.com/daily&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 6}'>
+        <span class="card-cat" style="background:#dc2626">Safety</span>
+          <h3 class="card-title">Bernie Sanders calls AI a national emergency and seeks a pause on advanced models</h3>
+          <p class="card-summary">Senator Bernie Sanders called AI a &#x27;national emergency&#x27; from the Senate floor, citing warnings from researchers about catastrophic risk, and said he wants legislation in the coming weeks that pauses advanced AI and bans superintelligence.</p>
+          <div class="card-actions">
+            <a href="https://glassepoch.com/daily" target="_blank" rel="noopener" class="open-btn" style="--c:#dc2626">Open ↗</a>
+            <button class="read-more-btn" data-article='{&quot;title&quot;: &quot;Bernie Sanders calls AI a national emergency and seeks a pause on advanced models&quot;, &quot;summary&quot;: &quot;Senator Bernie Sanders called AI a &#x27;national emergency&#x27; from the Senate floor, citing warnings from researchers about catastrophic risk, and said he wants legislation in the coming weeks that pauses advanced AI and bans superintelligence.&quot;, &quot;why_it_matters&quot;: &quot;Legislative language this specific, from a senator with a national platform, moves the US debate from hearings to drafting. Whether it advances or stalls, it sets the terms the industry will have to answer to.&quot;, &quot;source&quot;: &quot;Glass Epoch&quot;, &quot;url&quot;: &quot;https://glassepoch.com/daily&quot;, &quot;category&quot;: &quot;Safety&quot;, &quot;importance&quot;: 6}' style="--c:#dc2626">Read More</button>
+          </div>
+          <div class="card-meta">Glass Epoch &middot; Score: 6/10</div>
+      </div>
+    </div>
+    <div class="no-res" id="noRes" style="display:none">No articles match your search.</div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-card" id="modalCard">
+    <button class="modal-close" type="button" aria-label="Close">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<footer>AI News Daily &bull; Generated by <b>Sarvam AI</b> News Curator &bull; Web Search &bull; arXiv &bull; Hacker News &bull; RSS</footer>
+
+<!-- THREE.JS MORPHING PARTICLE SHAPES -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function(){
+  const canvas=document.getElementById('bg-canvas');
+  if(!canvas||typeof THREE==='undefined')return;
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,1000);
+  const renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+  renderer.setSize(innerWidth,innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+  // ── PARTICLE COUNT ──
+  const PC=innerWidth<640?2500:5000;
+
+  // ── CREATE MORPH SHAPES (hidden geometries to sample vertex positions) ──
+  const shapes=[
+    new THREE.SphereGeometry(120,64,64),
+    new THREE.TorusKnotGeometry(80,28,128,32,2,3),
+    new THREE.IcosahedronGeometry(120,4),
+    new THREE.TorusGeometry(80,30,32,100),
+    new THREE.DodecahedronGeometry(120,3)
+  ];
+
+  // Sample positions from each shape
+  function getShapePositions(geo,count){
+    const pos=geo.attributes.position;
+    const arr=new Float32Array(count*3);
+    for(let i=0;i<count;i++){
+      const idx=Math.floor(Math.random()*pos.count);
+      arr[i*3]=pos.getX(idx);
+      arr[i*3+1]=pos.getY(idx);
+      arr[i*3+2]=pos.getZ(idx);
+    }
+    return arr;
+  }
+
+  // Current and target positions
+  const positions=new Float32Array(PC*3);
+  const current=new Float32Array(PC*3);
+  const targets=shapes.map(s=>getShapePositions(s,PC));
+  let curShape=0,nextShape=1,morphProgress=0;
+  for(let i=0;i<PC*3;i++)current[i]=targets[0][i];
+
+  // Colors — violet, cyan, pink mix
+  const colors=new Float32Array(PC*3);
+  const palette=[[0.49,0.23,0.93],[0.03,0.71,0.93],[0.86,0.15,0.47]];
+  for(let i=0;i<PC;i++){
+    const c=palette[Math.floor(Math.random()*3)];
+    colors[i*3]=c[0];colors[i*3+1]=c[1];colors[i*3+2]=c[2];
+  }
+
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
+
+  const mat=new THREE.PointsMaterial({
+    size:2.2,vertexColors:true,transparent:true,opacity:.6,
+    blending:THREE.AdditiveBlending,sizeAttenuation:true,depthWrite:false
+  });
+
+  const points=new THREE.Points(geo,mat);
+  scene.add(points);
+
+  // Lines between close particles
+  const lineGeo=new THREE.BufferGeometry();
+  const linePositions=new Float32Array(PC*10*6); // limit connections
+  lineGeo.setAttribute('position',new THREE.BufferAttribute(linePositions,3));
+  const lineMat=new THREE.LineBasicMaterial({color:0x7c3aed,transparent:true,opacity:.04,blending:THREE.AdditiveBlending});
+  const lines=new THREE.LineSegments(lineGeo,lineMat);
+  scene.add(lines);
+
+  camera.position.z=300;
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=(e.clientX/innerWidth-.5)*2;
+    my=-(e.clientY/innerHeight-.5)*2;
+  });
+
+  let lastTime=performance.now();
+  function animate(){
+    requestAnimationFrame(animate);
+    const now=performance.now();
+    const dt=(now-lastTime)/1000;
+    lastTime=now;
+
+    // Morph progress
+    morphProgress+=dt*0.15;
+    if(morphProgress>=1){
+      morphProgress=0;
+      curShape=nextShape;
+      nextShape=(nextShape+1)%shapes.length;
+      // Copy current target as new current
+      for(let i=0;i<PC*3;i++)current[i]=targets[curShape][i];
+    }
+
+    // Lerp positions between current and next shape
+    const ease=morphProgress*morphProgress*(3-2*morphProgress); // smoothstep
+    for(let i=0;i<PC*3;i++){
+      positions[i]=current[i]+(targets[nextShape][i]-current[i])*ease;
+    }
+    geo.attributes.position.needsUpdate=true;
+
+    // Update lines (limited connections for performance)
+    let li=0;
+    const maxConn=PC*10;
+    for(let i=0;i<PC&&li<maxConn;i++){
+      for(let j=i+1;j<PC&&li<maxConn;j++){
+        const dx=positions[i*3]-positions[j*3];
+        const dy=positions[i*3+1]-positions[j*3+1];
+        const dz=positions[i*3+2]-positions[j*3+2];
+        const d2=dx*dx+dy*dy+dz*dz;
+        if(d2<900){
+          linePositions[li*6]=positions[i*3];
+          linePositions[li*6+1]=positions[i*3+1];
+          linePositions[li*6+2]=positions[i*3+2];
+          linePositions[li*6+3]=positions[j*3];
+          linePositions[li*6+4]=positions[j*3+1];
+          linePositions[li*6+5]=positions[j*3+2];
+          li++;
+        }
+      }
+    }
+    // Zero out remaining
+    for(let k=li*6;k<linePositions.length;k++)linePositions[k]=0;
+    lineGeo.attributes.position.needsUpdate=true;
+
+    // Rotation — smooth follow mouse
+    ry+=(mx*0.5-ry)*0.03;
+    rx+=(my*0.3-rx)*0.03;
+    points.rotation.y=ry+now*0.0001;
+    points.rotation.x=rx*0.5;
+    lines.rotation.y=points.rotation.y;
+    lines.rotation.x=points.rotation.x;
+
+    renderer.render(scene,camera);
+  }
+  animate();
+
+  addEventListener('resize',()=>{
+    camera.aspect=innerWidth/innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth,innerHeight);
+  });
+})();
+</script>
+
+<script>
+// THEME TOGGLE
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',next==='dark'?'':'light');
+  document.getElementById('themeLabel').textContent=next==='light'?'Light':'Dark';
+  document.querySelector('.theme-toggle .icon').textContent=next==='light'?'☀️':'🌙';
+  localStorage.setItem('theme',next);
+}
+(function(){const t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');document.getElementById('themeLabel').textContent='Light';document.querySelector('.theme-toggle .icon').textContent='☀️'}})();
+
+// TABS
+document.querySelectorAll('.tab-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.tab-body').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.tab).classList.add('active');
+    setTimeout(initReveal,50);
+  });
+});
+
+// MODAL
+function safeUrl(u){
+  try{const x=new URL(String(u),location.href);return(x.protocol==='https:'||x.protocol==='http:')?x.href:'#'}catch(e){return'#'}
+}
+function mk(tag,cls,text){
+  const e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(text!==undefined)e.textContent=String(text);
+  return e;
+}
+function openModal(data){
+  const c=catColors[data.category]||'#64748b';
+  const cat=mk('span','modal-cat',data.category);
+  cat.style.background=c;
+  const why=mk('div','modal-why');
+  why.append(mk('div','modal-why-label','\u26A1 Why it matters'),mk('p','modal-why-text',data.why_it_matters));
+  const link=mk('a','modal-open-btn','Open Full Article \u2197');
+  link.href=safeUrl(data.url);
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  document.getElementById('modalContent').replaceChildren(
+    cat,
+    mk('h2','modal-title',data.title),
+    mk('div','modal-score','Importance: '+data.importance+'/10 \u2022 Source: '+data.source),
+    mk('p','modal-summary',data.summary),
+    why,
+    link
+  );
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.getElementById('themeToggle').addEventListener('click',toggleTheme);
+document.querySelector('.modal-close').addEventListener('click',closeModal);
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+document.addEventListener('click',function(e){
+  const h=e.target.closest('.trend-header');
+  if(h)h.parentElement.classList.toggle('expanded');
+});
+
+var catColors={"LLM":"#7c3aed","Research":"#059669","Safety":"#dc2626","Industry":"#d97706","Tools":"#0891b2","Robotics":"#db2777","Computer Vision":"#9333ea","NLP":"#2563eb"};
+
+// CLICK HANDLERS FOR BRIEFS AND CARDS
+document.querySelectorAll('[data-article]').forEach(el=>{
+  el.addEventListener('click',function(e){
+    if(e.target.closest('a,button'))return;
+    try{
+      const data=JSON.parse(this.dataset.article);
+      openModal(data);
+    }catch(err){console.error(err)}
+  });
+});
+
+// READ MORE BUTTONS
+document.querySelectorAll('.read-more-btn').forEach(btn=>{
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    try{
+      const data=JSON.parse(this.dataset.article);
+      openModal(data);
+    }catch(err){console.error(err)}
+  });
+});
+
+// ANIMATED COUNTERS
+function animateCounters(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const t=parseInt(el.dataset.count),dur=1000,s=performance.now();
+    function u(n){
+      const p=Math.min((n-s)/dur,1),e=1-Math.pow(1-p,3);
+      el.textContent=Math.floor(t*e);
+      if(p<1)requestAnimationFrame(u);else el.textContent=t;
+    }
+    requestAnimationFrame(u);
+  });
+}
+
+// SCROLL REVEAL
+const ro=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+function initReveal(){document.querySelectorAll('.reveal:not(.in)').forEach(e=>ro.observe(e))}
+
+// SPOTLIGHT MOUSE
+document.querySelectorAll('.spotlight').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    card.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
+
+// SEARCH & FILTER
+const si=document.getElementById('searchInput'),cg=document.getElementById('cardGrid'),
+      nr=document.getElementById('noRes'),chips=document.getElementById('chips');
+let af=null;
+if(si)si.addEventListener('input',()=>fa(si.value.toLowerCase(),af));
+if(chips)chips.querySelectorAll('.chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    const f=c.dataset.filter;
+    if(af===f){af=null;c.classList.remove('active')}else{
+      af=f;chips.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');
+    }
+    fa(si?si.value.toLowerCase():'',af);
+  });
+});
+function fa(q,cat){
+  let v=0;if(!cg)return;
+  cg.querySelectorAll('.card').forEach(card=>{
+    const t=card.dataset.title||'',cc=card.dataset.category||'';
+    const mq=!q||t.includes(q),mc=!cat||cc===cat;
+    if(mq&&mc){card.style.display='';v++}else{card.style.display='none'}
+  });
+  if(nr)nr.style.display=v===0?'block':'none';
+}
+
+// INIT
+window.addEventListener('load',()=>{animateCounters();initReveal()});
+</script>
+</body>
+</html>
