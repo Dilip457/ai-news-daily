@@ -1,5 +1,0 @@
-{
- "date": "2026-12-08",
- "kind": "briefing",
- "text": "AI NEWS — 8 December 2026\n\nTOP STORY\nGoogle, OpenAI and Anthropic have paused AI-powered cryptography research at the request of the US NSA, which is drafting rules on security clearances, limits on commercial probing, and first look at significant findings.\n\n5 KEY UPDATES\n1. Ant Group open-sourced Ling-3.2-flash: 560B params, 25B active, MIT licence, 72.1% on DeepSWE.\n2. Alibaba shipped Qwen4-35B-A3B under Apache 2.0 — 1M-token context, fits on one 24 GB GPU.\n3. MiniMax M4 (2.74T), Kimi K3 (2.8T), Reflection's Beam 2 (839B) and Amazon Ergo (1.1T) all landed this week.\n4. OpenAI's Pachocki wants a negotiated capability \"stopping point\"; Anthropic published its loss curve and called one metric gameable.\n5. Meta's Mini-Frontier-Lab: the best coding agent cleared just 3.4% of real AI-training tasks.\n\nCONCEPT OF THE DAY — Mixture of Experts\nTotal parameters decide quality, active parameters decide cost. Every model above runs only 2-5% of its network per token, which is why trillion-parameter models are servable at all.\n\nFull briefing: https://dilip457.github.io/ai-news-daily/"
-}
