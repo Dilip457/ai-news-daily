@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-28",
+  "html_sha256": "007b22033e546a087762c39dbca117f5b1b058b8412acd0e56810c3cf7fe3657",
+  "html_bytes": 197916,
+  "parts": [
+    {
+      "path": "data.gz.b64.part1",
+      "sha256": "1c467fbf19bb59a4e3a4500c23babfe4e743e9f7cdb6583188737f1edd67b203"
+    },
+    {
+      "path": "data.gz.b64.part2",
+      "sha256": "69da234035c444093b8c053c8121cf1a47980c1580afc03ad000eb6198aa8921"
+    },
+    {
+      "path": "data.gz.b64.part3",
+      "sha256": "6bd4d7e25b22f6da15af353a8b20c074ed3f506ebb8f4ef6dbd56a9e1aa0e1c1"
+    },
+    {
+      "path": "data.gz.b64.part4",
+      "sha256": "a1af1c3a0d849694c50cb90b7ca68b46d435545acf7b3438c6c433043f05e0a5"
+    }
+  ]
+}
