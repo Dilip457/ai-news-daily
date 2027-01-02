@@ -1,0 +1,23 @@
+{
+  "date": "2027-01-02",
+  "html_sha256": "3553a4b3488dd98ba43e9669065d85f94cc6b8a24bbdc5acf526b0e5753fd4e5",
+  "html_bytes": 230598,
+  "parts": [
+    {
+      "path": "data.gz.b64.part1",
+      "sha256": "c62a65f16c0cfbd667dc5c0b2a8a885a707d47de24523c73ad9e494c4a591198"
+    },
+    {
+      "path": "data.gz.b64.part2",
+      "sha256": "7d357ad9a33640a29b9977f3ed6bf69f6d19a1144c6150871a22d2d7ce5f8dad"
+    },
+    {
+      "path": "data.gz.b64.part3",
+      "sha256": "97c65bd1591496dded676d555ef70c1d5df36d39e32dbdbc96276252200cca1d"
+    },
+    {
+      "path": "data.gz.b64.part4",
+      "sha256": "a0f2a3bf20b8f4df2f5b16ed4e4b40448cd1f467ed77f92a4be4fc38e9d7457d"
+    }
+  ]
+}
